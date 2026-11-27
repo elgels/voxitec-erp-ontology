@@ -1,0 +1,3008 @@
+{
+  "ontology": {
+    "name": "Voxitec Business Ontology",
+    "version": 1,
+    "status": "draft",
+    "generated_at": "2026-11-27T22:35:44Z"
+  },
+  "datasets": [
+    {
+      "dataset_id": "DS-01",
+      "file_name": "customers.csv",
+      "object_id": "customer",
+      "grain": "One row per customer (supermarket chain or independent grocer)",
+      "row_count": 60,
+      "column_count": 18,
+      "primary_key": "customer_id",
+      "version_added": 1,
+      "notes": null
+    },
+    {
+      "dataset_id": "DS-02",
+      "file_name": "suppliers.csv",
+      "object_id": "supplier",
+      "grain": "One row per supplier",
+      "row_count": 45,
+      "column_count": 16,
+      "primary_key": "supplier_id",
+      "version_added": 1,
+      "notes": null
+    },
+    {
+      "dataset_id": "DS-03",
+      "file_name": "products.csv",
+      "object_id": "product",
+      "grain": "One row per product sold by the case",
+      "row_count": 300,
+      "column_count": 21,
+      "primary_key": "product_id",
+      "version_added": 1,
+      "notes": null
+    },
+    {
+      "dataset_id": "DS-04",
+      "file_name": "sales_orders.csv",
+      "object_id": "sales_order",
+      "grain": "One row per sales order (order header)",
+      "row_count": 3000,
+      "column_count": 22,
+      "primary_key": "order_id",
+      "version_added": 1,
+      "notes": null
+    },
+    {
+      "dataset_id": "DS-05",
+      "file_name": "sales_order_items.csv",
+      "object_id": "order_item",
+      "grain": "One row per product line on a sales order",
+      "row_count": 27664,
+      "column_count": 10,
+      "primary_key": "order_item_id",
+      "version_added": 1,
+      "notes": "Alternate key: order_id + line_number"
+    }
+  ],
+  "object_types": [
+    {
+      "object_id": "customer",
+      "display_name": "Customer",
+      "plural_name": "Customers",
+      "description": "A supermarket chain or independent grocer that buys from us.",
+      "source_dataset_id": "DS-01",
+      "primary_key": "customer.customer_id",
+      "title_property": "customer.company_name",
+      "status": "suggested",
+      "version_added": 1,
+      "notes": null
+    },
+    {
+      "object_id": "supplier",
+      "display_name": "Supplier",
+      "plural_name": "Suppliers",
+      "description": "A food or household-goods company we buy products from.",
+      "source_dataset_id": "DS-02",
+      "primary_key": "supplier.supplier_id",
+      "title_property": "supplier.supplier_name",
+      "status": "suggested",
+      "version_added": 1,
+      "notes": null
+    },
+    {
+      "object_id": "product",
+      "display_name": "Product",
+      "plural_name": "Products",
+      "description": "A grocery item we stock and sell by the case.",
+      "source_dataset_id": "DS-03",
+      "primary_key": "product.product_id",
+      "title_property": "product.product_name",
+      "status": "suggested",
+      "version_added": 1,
+      "notes": null
+    },
+    {
+      "object_id": "sales_order",
+      "display_name": "Sales Order",
+      "plural_name": "Sales Orders",
+      "description": "An order placed by a customer: dates, status, payment and totals.",
+      "source_dataset_id": "DS-04",
+      "primary_key": "sales_order.order_id",
+      "title_property": "sales_order.order_id",
+      "status": "suggested",
+      "version_added": 1,
+      "notes": null
+    },
+    {
+      "object_id": "order_item",
+      "display_name": "Order Item",
+      "plural_name": "Order Items",
+      "description": "One product line on a sales order: quantity, prices and discount. Links Sales Order and Product (many-to-many).",
+      "source_dataset_id": "DS-05",
+      "primary_key": "order_item.order_item_id",
+      "title_property": "order_item.order_item_id",
+      "status": "suggested",
+      "version_added": 1,
+      "notes": "Junction object between Sales Order and Product."
+    },
+    {
+      "object_id": "warehouse",
+      "display_name": "Warehouse",
+      "plural_name": "Warehouses",
+      "description": "One of our distribution centres where products are stocked.",
+      "source_dataset_id": null,
+      "primary_key": "warehouse.warehouse_id",
+      "title_property": "warehouse.warehouse_id",
+      "status": "planned",
+      "version_added": 1,
+      "notes": "Referenced by products.warehouse_id (4 values: WH-01 to WH-04). No dataset yet."
+    },
+    {
+      "object_id": "sales_rep",
+      "display_name": "Sales Rep",
+      "plural_name": "Sales Reps",
+      "description": "An employee who manages customer accounts.",
+      "source_dataset_id": null,
+      "primary_key": "sales_rep.sales_rep_id",
+      "title_property": "sales_rep.sales_rep_name",
+      "status": "planned",
+      "version_added": 1,
+      "notes": "Referenced by customers.sales_rep_id and sales_orders.sales_rep_id (12 values). sales_orders also holds sales_rep_name, always the same name per ID: an entity embedded in another dataset. No dataset of its own yet."
+    }
+  ],
+  "properties": [
+    {
+      "property_id": "customer.customer_id",
+      "object_id": "customer",
+      "property_name": "customer_id",
+      "display_name": "Customer ID",
+      "data_type": "string",
+      "source_dataset_id": "DS-01",
+      "source_column": "customer_id",
+      "key_type": "PK",
+      "references": null,
+      "required": true,
+      "unique": true,
+      "description": "Unique customer identifier",
+      "example": "CUST-0001",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.company_name",
+      "object_id": "customer",
+      "property_name": "company_name",
+      "display_name": "Company Name",
+      "data_type": "string",
+      "source_dataset_id": "DS-01",
+      "source_column": "company_name",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Legal or trading name of the customer",
+      "example": "HarvestWay Stores",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.customer_segment",
+      "object_id": "customer",
+      "property_name": "customer_segment",
+      "display_name": "Customer Segment",
+      "data_type": "string",
+      "source_dataset_id": "DS-01",
+      "source_column": "customer_segment",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "National Chain, Regional Chain or Independent Grocer",
+      "example": "National Chain",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.contact_first_name",
+      "object_id": "customer",
+      "property_name": "contact_first_name",
+      "display_name": "Contact First Name",
+      "data_type": "string",
+      "source_dataset_id": "DS-01",
+      "source_column": "contact_first_name",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "First name of the buying contact",
+      "example": "Christine",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.contact_last_name",
+      "object_id": "customer",
+      "property_name": "contact_last_name",
+      "display_name": "Contact Last Name",
+      "data_type": "string",
+      "source_dataset_id": "DS-01",
+      "source_column": "contact_last_name",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Last name of the buying contact",
+      "example": "Hensley",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.contact_title",
+      "object_id": "customer",
+      "property_name": "contact_title",
+      "display_name": "Contact Title",
+      "data_type": "string",
+      "source_dataset_id": "DS-01",
+      "source_column": "contact_title",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Job title of the buying contact",
+      "example": "Supply Chain Manager",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.email",
+      "object_id": "customer",
+      "property_name": "email",
+      "display_name": "Email",
+      "data_type": "string",
+      "source_dataset_id": "DS-01",
+      "source_column": "email",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Email of the buying contact",
+      "example": "christine.hensley@harvestway.com",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.phone",
+      "object_id": "customer",
+      "property_name": "phone",
+      "display_name": "Phone",
+      "data_type": "string",
+      "source_dataset_id": "DS-01",
+      "source_column": "phone",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Phone number of the buying contact",
+      "example": "(810) 341-3164",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.address",
+      "object_id": "customer",
+      "property_name": "address",
+      "display_name": "Address",
+      "data_type": "string",
+      "source_dataset_id": "DS-01",
+      "source_column": "address",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Street address; orders are delivered here",
+      "example": "55341 Amanda Gardens Apt. 764",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.city",
+      "object_id": "customer",
+      "property_name": "city",
+      "display_name": "City",
+      "data_type": "string",
+      "source_dataset_id": "DS-01",
+      "source_column": "city",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "City",
+      "example": "Lake Mark",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.state_province",
+      "object_id": "customer",
+      "property_name": "state_province",
+      "display_name": "State Province",
+      "data_type": "string",
+      "source_dataset_id": "DS-01",
+      "source_column": "state_province",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "State, province or county",
+      "example": "YT",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.postal_code",
+      "object_id": "customer",
+      "property_name": "postal_code",
+      "display_name": "Postal Code",
+      "data_type": "string",
+      "source_dataset_id": "DS-01",
+      "source_column": "postal_code",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Postal or ZIP code (text, keeps leading zeros)",
+      "example": "K7B 5N2",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.country",
+      "object_id": "customer",
+      "property_name": "country",
+      "display_name": "Country",
+      "data_type": "string",
+      "source_dataset_id": "DS-01",
+      "source_column": "country",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Country",
+      "example": "Canada",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.credit_limit",
+      "object_id": "customer",
+      "property_name": "credit_limit",
+      "display_name": "Credit Limit",
+      "data_type": "integer",
+      "source_dataset_id": "DS-01",
+      "source_column": "credit_limit",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Maximum unpaid balance allowed, USD",
+      "example": "360000",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.payment_terms",
+      "object_id": "customer",
+      "property_name": "payment_terms",
+      "display_name": "Payment Terms",
+      "data_type": "string",
+      "source_dataset_id": "DS-01",
+      "source_column": "payment_terms",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Agreed payment terms, e.g. Net 30",
+      "example": "Net 60",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.sales_rep_id",
+      "object_id": "customer",
+      "property_name": "sales_rep_id",
+      "display_name": "Sales Rep ID",
+      "data_type": "string",
+      "source_dataset_id": "DS-01",
+      "source_column": "sales_rep_id",
+      "key_type": "FK",
+      "references": "sales_rep.sales_rep_id",
+      "required": true,
+      "unique": false,
+      "description": "Assigned account manager",
+      "example": "REP-007",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.created_at",
+      "object_id": "customer",
+      "property_name": "created_at",
+      "display_name": "Created At",
+      "data_type": "date",
+      "source_dataset_id": "DS-01",
+      "source_column": "created_at",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Date the customer account was opened",
+      "example": "2015-05-11",
+      "status": "suggested"
+    },
+    {
+      "property_id": "customer.is_active",
+      "object_id": "customer",
+      "property_name": "is_active",
+      "display_name": "Is Active",
+      "data_type": "boolean",
+      "source_dataset_id": "DS-01",
+      "source_column": "is_active",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Whether the customer can place new orders",
+      "example": true,
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.supplier_id",
+      "object_id": "supplier",
+      "property_name": "supplier_id",
+      "display_name": "Supplier ID",
+      "data_type": "string",
+      "source_dataset_id": "DS-02",
+      "source_column": "supplier_id",
+      "key_type": "PK",
+      "references": null,
+      "required": true,
+      "unique": true,
+      "description": "Unique supplier identifier",
+      "example": "SUP-0002",
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.supplier_name",
+      "object_id": "supplier",
+      "property_name": "supplier_name",
+      "display_name": "Name",
+      "data_type": "string",
+      "source_dataset_id": "DS-02",
+      "source_column": "supplier_name",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Supplier company name",
+      "example": "Harvest Select Products Inc.",
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.supplier_contact_name",
+      "object_id": "supplier",
+      "property_name": "supplier_contact_name",
+      "display_name": "Contact Name",
+      "data_type": "string",
+      "source_dataset_id": "DS-02",
+      "source_column": "supplier_contact_name",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Main contact at the supplier",
+      "example": "Kathy Ramirez",
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.supplier_email",
+      "object_id": "supplier",
+      "property_name": "supplier_email",
+      "display_name": "Email",
+      "data_type": "string",
+      "source_dataset_id": "DS-02",
+      "source_column": "supplier_email",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Email of the supplier contact",
+      "example": "kathy.ramirez@harvest.com",
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.supplier_phone",
+      "object_id": "supplier",
+      "property_name": "supplier_phone",
+      "display_name": "Phone",
+      "data_type": "string",
+      "source_dataset_id": "DS-02",
+      "source_column": "supplier_phone",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Phone number of the supplier contact",
+      "example": "+1-891-221-6558x523",
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.supplier_address",
+      "object_id": "supplier",
+      "property_name": "supplier_address",
+      "display_name": "Address",
+      "data_type": "string",
+      "source_dataset_id": "DS-02",
+      "source_column": "supplier_address",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Street address",
+      "example": "25787 Catherine Passage",
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.supplier_city",
+      "object_id": "supplier",
+      "property_name": "supplier_city",
+      "display_name": "City",
+      "data_type": "string",
+      "source_dataset_id": "DS-02",
+      "source_column": "supplier_city",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "City",
+      "example": "West Sarah",
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.supplier_state_province",
+      "object_id": "supplier",
+      "property_name": "supplier_state_province",
+      "display_name": "State Province",
+      "data_type": "string",
+      "source_dataset_id": "DS-02",
+      "source_column": "supplier_state_province",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "State, province or county",
+      "example": "MD",
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.supplier_postal_code",
+      "object_id": "supplier",
+      "property_name": "supplier_postal_code",
+      "display_name": "Postal Code",
+      "data_type": "string",
+      "source_dataset_id": "DS-02",
+      "source_column": "supplier_postal_code",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Postal or ZIP code",
+      "example": "21800",
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.supplier_country",
+      "object_id": "supplier",
+      "property_name": "supplier_country",
+      "display_name": "Country",
+      "data_type": "string",
+      "source_dataset_id": "DS-02",
+      "source_column": "supplier_country",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Country",
+      "example": "United States",
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.primary_category",
+      "object_id": "supplier",
+      "property_name": "primary_category",
+      "display_name": "Primary Category",
+      "data_type": "string",
+      "source_dataset_id": "DS-02",
+      "source_column": "primary_category",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Main product category the supplier provides",
+      "example": "Bakery",
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.supplier_payment_terms",
+      "object_id": "supplier",
+      "property_name": "supplier_payment_terms",
+      "display_name": "Payment Terms",
+      "data_type": "string",
+      "source_dataset_id": "DS-02",
+      "source_column": "supplier_payment_terms",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Terms on which we pay the supplier",
+      "example": "Net 45",
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.supplier_lead_time_days",
+      "object_id": "supplier",
+      "property_name": "supplier_lead_time_days",
+      "display_name": "Lead Time Days",
+      "data_type": "integer",
+      "source_dataset_id": "DS-02",
+      "source_column": "supplier_lead_time_days",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Days from our purchase order to delivery",
+      "example": "1",
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.supplier_rating",
+      "object_id": "supplier",
+      "property_name": "supplier_rating",
+      "display_name": "Rating",
+      "data_type": "decimal",
+      "source_dataset_id": "DS-02",
+      "source_column": "supplier_rating",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Supplier performance rating, 1 to 5",
+      "example": "4.7",
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.supplier_is_active",
+      "object_id": "supplier",
+      "property_name": "supplier_is_active",
+      "display_name": "Is Active",
+      "data_type": "boolean",
+      "source_dataset_id": "DS-02",
+      "source_column": "supplier_is_active",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Whether we still buy from this supplier",
+      "example": true,
+      "status": "suggested"
+    },
+    {
+      "property_id": "supplier.supplier_created_at",
+      "object_id": "supplier",
+      "property_name": "supplier_created_at",
+      "display_name": "Created At",
+      "data_type": "date",
+      "source_dataset_id": "DS-02",
+      "source_column": "supplier_created_at",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Date the supplier was set up",
+      "example": "2023-10-18",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.product_id",
+      "object_id": "product",
+      "property_name": "product_id",
+      "display_name": "Product ID",
+      "data_type": "string",
+      "source_dataset_id": "DS-03",
+      "source_column": "product_id",
+      "key_type": "PK",
+      "references": null,
+      "required": true,
+      "unique": true,
+      "description": "Unique product identifier",
+      "example": "PRD-00001",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.sku",
+      "object_id": "product",
+      "property_name": "sku",
+      "display_name": "SKU",
+      "data_type": "string",
+      "source_dataset_id": "DS-03",
+      "source_column": "sku",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": true,
+      "description": "Our internal stock-keeping code",
+      "example": "HOU-71474",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.upc",
+      "object_id": "product",
+      "property_name": "upc",
+      "display_name": "UPC",
+      "data_type": "string",
+      "source_dataset_id": "DS-03",
+      "source_column": "upc",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": true,
+      "description": "12-digit barcode (text, keeps leading zeros)",
+      "example": "459774688622",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.product_name",
+      "object_id": "product",
+      "property_name": "product_name",
+      "display_name": "Product Name",
+      "data_type": "string",
+      "source_dataset_id": "DS-03",
+      "source_column": "product_name",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Brand, item and pack size",
+      "example": "Farmhouse Creek Aluminum Foil 75 sq ft",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.brand",
+      "object_id": "product",
+      "property_name": "brand",
+      "display_name": "Brand",
+      "data_type": "string",
+      "source_dataset_id": "DS-03",
+      "source_column": "brand",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Brand name",
+      "example": "Farmhouse Creek",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.description",
+      "object_id": "product",
+      "property_name": "description",
+      "display_name": "Description",
+      "data_type": "string",
+      "source_dataset_id": "DS-03",
+      "source_column": "description",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Short product description",
+      "example": "Aluminum Foil by Farmhouse Creek, 75 sq ft. 6 units per case…",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.category",
+      "object_id": "product",
+      "property_name": "category",
+      "display_name": "Category",
+      "data_type": "string",
+      "source_dataset_id": "DS-03",
+      "source_column": "category",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Product category, e.g. Dairy & Eggs",
+      "example": "Household",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.pack_size",
+      "object_id": "product",
+      "property_name": "pack_size",
+      "display_name": "Pack Size",
+      "data_type": "string",
+      "source_dataset_id": "DS-03",
+      "source_column": "pack_size",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Size of one unit inside the case, e.g. 32 oz",
+      "example": "75 sq ft",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.units_per_case",
+      "object_id": "product",
+      "property_name": "units_per_case",
+      "display_name": "Units Per Case",
+      "data_type": "integer",
+      "source_dataset_id": "DS-03",
+      "source_column": "units_per_case",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Number of units in one case",
+      "example": "6",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.standard_cost",
+      "object_id": "product",
+      "property_name": "standard_cost",
+      "display_name": "Standard Cost",
+      "data_type": "decimal",
+      "source_dataset_id": "DS-03",
+      "source_column": "standard_cost",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Planned cost per case paid to the supplier, USD",
+      "example": "19.62",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.list_price",
+      "object_id": "product",
+      "property_name": "list_price",
+      "display_name": "List Price",
+      "data_type": "decimal",
+      "source_dataset_id": "DS-03",
+      "source_column": "list_price",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Our catalog price per case, USD",
+      "example": "22.25",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.currency",
+      "object_id": "product",
+      "property_name": "currency",
+      "display_name": "Currency",
+      "data_type": "string",
+      "source_dataset_id": "DS-03",
+      "source_column": "currency",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Currency of cost and price",
+      "example": "USD",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.supplier_id",
+      "object_id": "product",
+      "property_name": "supplier_id",
+      "display_name": "Supplier ID",
+      "data_type": "string",
+      "source_dataset_id": "DS-03",
+      "source_column": "supplier_id",
+      "key_type": "FK",
+      "references": "supplier.supplier_id",
+      "required": true,
+      "unique": false,
+      "description": "Supplier of this product",
+      "example": "SUP-0007",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.storage_type",
+      "object_id": "product",
+      "property_name": "storage_type",
+      "display_name": "Storage Type",
+      "data_type": "string",
+      "source_dataset_id": "DS-03",
+      "source_column": "storage_type",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Ambient, Chilled or Frozen",
+      "example": "Ambient",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.warehouse_id",
+      "object_id": "product",
+      "property_name": "warehouse_id",
+      "display_name": "Warehouse ID",
+      "data_type": "string",
+      "source_dataset_id": "DS-03",
+      "source_column": "warehouse_id",
+      "key_type": "FK",
+      "references": "warehouse.warehouse_id",
+      "required": true,
+      "unique": false,
+      "description": "Warehouse where the product is stocked",
+      "example": "WH-01",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.shelf_life_days",
+      "object_id": "product",
+      "property_name": "shelf_life_days",
+      "display_name": "Shelf Life Days",
+      "data_type": "integer",
+      "source_dataset_id": "DS-03",
+      "source_column": "shelf_life_days",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Days the product stays sellable",
+      "example": "1351",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.case_weight_kg",
+      "object_id": "product",
+      "property_name": "case_weight_kg",
+      "display_name": "Case Weight (kg)",
+      "data_type": "decimal",
+      "source_dataset_id": "DS-03",
+      "source_column": "case_weight_kg",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Weight of one case in kg",
+      "example": "1.58",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.stock_quantity",
+      "object_id": "product",
+      "property_name": "stock_quantity",
+      "display_name": "Stock Quantity",
+      "data_type": "integer",
+      "source_dataset_id": "DS-03",
+      "source_column": "stock_quantity",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Cases currently in stock",
+      "example": "984",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.reorder_level",
+      "object_id": "product",
+      "property_name": "reorder_level",
+      "display_name": "Reorder Level",
+      "data_type": "integer",
+      "source_dataset_id": "DS-03",
+      "source_column": "reorder_level",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Stock level (cases) that triggers a reorder",
+      "example": "100",
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.is_active",
+      "object_id": "product",
+      "property_name": "is_active",
+      "display_name": "Is Active",
+      "data_type": "boolean",
+      "source_dataset_id": "DS-03",
+      "source_column": "is_active",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Whether the product can be ordered",
+      "example": true,
+      "status": "suggested"
+    },
+    {
+      "property_id": "product.created_at",
+      "object_id": "product",
+      "property_name": "created_at",
+      "display_name": "Created At",
+      "data_type": "date",
+      "source_dataset_id": "DS-03",
+      "source_column": "created_at",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Date the product was added",
+      "example": "2016-02-25",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.order_id",
+      "object_id": "sales_order",
+      "property_name": "order_id",
+      "display_name": "Order ID",
+      "data_type": "string",
+      "source_dataset_id": "DS-04",
+      "source_column": "order_id",
+      "key_type": "PK",
+      "references": null,
+      "required": true,
+      "unique": true,
+      "description": "Unique order identifier; numbered in date order",
+      "example": "SO-000005",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.customer_id",
+      "object_id": "sales_order",
+      "property_name": "customer_id",
+      "display_name": "Customer ID",
+      "data_type": "string",
+      "source_dataset_id": "DS-04",
+      "source_column": "customer_id",
+      "key_type": "FK",
+      "references": "customer.customer_id",
+      "required": true,
+      "unique": false,
+      "description": "Customer who placed and pays for the order",
+      "example": "CUST-0040",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.order_date",
+      "object_id": "sales_order",
+      "property_name": "order_date",
+      "display_name": "Order Date",
+      "data_type": "date",
+      "source_dataset_id": "DS-04",
+      "source_column": "order_date",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Date the order was placed",
+      "example": "2024-01-01",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.required_date",
+      "object_id": "sales_order",
+      "property_name": "required_date",
+      "display_name": "Required Date",
+      "data_type": "date",
+      "source_dataset_id": "DS-04",
+      "source_column": "required_date",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Delivery date the customer asked for",
+      "example": "2024-01-03",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.ship_date",
+      "object_id": "sales_order",
+      "property_name": "ship_date",
+      "display_name": "Ship Date",
+      "data_type": "date",
+      "source_dataset_id": "DS-04",
+      "source_column": "ship_date",
+      "key_type": null,
+      "references": null,
+      "required": false,
+      "unique": false,
+      "description": "Date the order shipped; empty until shipped",
+      "example": "2024-01-02",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.status",
+      "object_id": "sales_order",
+      "property_name": "status",
+      "display_name": "Status",
+      "data_type": "string",
+      "source_dataset_id": "DS-04",
+      "source_column": "status",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Pending, Processing, Shipped, Delivered or Cancelled",
+      "example": "Delivered",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.sales_rep_id",
+      "object_id": "sales_order",
+      "property_name": "sales_rep_id",
+      "display_name": "Sales Rep ID",
+      "data_type": "string",
+      "source_dataset_id": "DS-04",
+      "source_column": "sales_rep_id",
+      "key_type": "FK",
+      "references": "sales_rep.sales_rep_id",
+      "required": true,
+      "unique": false,
+      "description": "Sales rep responsible for the order",
+      "example": "REP-010",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.sales_rep_name",
+      "object_id": "sales_order",
+      "property_name": "sales_rep_name",
+      "display_name": "Sales Rep Name",
+      "data_type": "string",
+      "source_dataset_id": "DS-04",
+      "source_column": "sales_rep_name",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Name of the sales rep (copy kept on the order)",
+      "example": "Ryan Munoz",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.payment_method",
+      "object_id": "sales_order",
+      "property_name": "payment_method",
+      "display_name": "Payment Method",
+      "data_type": "string",
+      "source_dataset_id": "DS-04",
+      "source_column": "payment_method",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Bank Transfer, Invoice, EFT or Credit Card",
+      "example": "Credit Card",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.payment_terms",
+      "object_id": "sales_order",
+      "property_name": "payment_terms",
+      "display_name": "Payment Terms",
+      "data_type": "string",
+      "source_dataset_id": "DS-04",
+      "source_column": "payment_terms",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Payment terms (copied from the customer at order time)",
+      "example": "Net 30",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.payment_status",
+      "object_id": "sales_order",
+      "property_name": "payment_status",
+      "display_name": "Payment Status",
+      "data_type": "string",
+      "source_dataset_id": "DS-04",
+      "source_column": "payment_status",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Unpaid, Paid, Overdue or Voided",
+      "example": "Paid",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.currency",
+      "object_id": "sales_order",
+      "property_name": "currency",
+      "display_name": "Currency",
+      "data_type": "string",
+      "source_dataset_id": "DS-04",
+      "source_column": "currency",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Order currency",
+      "example": "USD",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.subtotal",
+      "object_id": "sales_order",
+      "property_name": "subtotal",
+      "display_name": "Subtotal",
+      "data_type": "decimal",
+      "source_dataset_id": "DS-04",
+      "source_column": "subtotal",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Sum of the order's line totals, USD",
+      "example": "1427.28",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.rebate_amount",
+      "object_id": "sales_order",
+      "property_name": "rebate_amount",
+      "display_name": "Rebate Amount",
+      "data_type": "decimal",
+      "source_dataset_id": "DS-04",
+      "source_column": "rebate_amount",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Volume rebate for chains, USD",
+      "example": "21.41",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.tax_amount",
+      "object_id": "sales_order",
+      "property_name": "tax_amount",
+      "display_name": "Tax Amount",
+      "data_type": "decimal",
+      "source_dataset_id": "DS-04",
+      "source_column": "tax_amount",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Sales tax on non-food lines, USD",
+      "example": "80.65",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.shipping_cost",
+      "object_id": "sales_order",
+      "property_name": "shipping_cost",
+      "display_name": "Shipping Cost",
+      "data_type": "decimal",
+      "source_dataset_id": "DS-04",
+      "source_column": "shipping_cost",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Delivery charge, USD; 0 from 1,500 subtotal",
+      "example": "65.00",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.order_total",
+      "object_id": "sales_order",
+      "property_name": "order_total",
+      "display_name": "Order Total",
+      "data_type": "decimal",
+      "source_dataset_id": "DS-04",
+      "source_column": "order_total",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Amount due: subtotal - rebate + tax + shipping, USD",
+      "example": "1551.52",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.shipping_address",
+      "object_id": "sales_order",
+      "property_name": "shipping_address",
+      "display_name": "Shipping Address",
+      "data_type": "string",
+      "source_dataset_id": "DS-04",
+      "source_column": "shipping_address",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Delivery street address (copied from the customer)",
+      "example": "2711 Christopher Court Suite 280",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.shipping_city",
+      "object_id": "sales_order",
+      "property_name": "shipping_city",
+      "display_name": "Shipping City",
+      "data_type": "string",
+      "source_dataset_id": "DS-04",
+      "source_column": "shipping_city",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Delivery city",
+      "example": "Elizabethchester",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.shipping_state_province",
+      "object_id": "sales_order",
+      "property_name": "shipping_state_province",
+      "display_name": "Shipping State Province",
+      "data_type": "string",
+      "source_dataset_id": "DS-04",
+      "source_column": "shipping_state_province",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Delivery state, province or county",
+      "example": "NT",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.shipping_postal_code",
+      "object_id": "sales_order",
+      "property_name": "shipping_postal_code",
+      "display_name": "Shipping Postal Code",
+      "data_type": "string",
+      "source_dataset_id": "DS-04",
+      "source_column": "shipping_postal_code",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Delivery postal code",
+      "example": "B6M2M9",
+      "status": "suggested"
+    },
+    {
+      "property_id": "sales_order.shipping_country",
+      "object_id": "sales_order",
+      "property_name": "shipping_country",
+      "display_name": "Shipping Country",
+      "data_type": "string",
+      "source_dataset_id": "DS-04",
+      "source_column": "shipping_country",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Delivery country",
+      "example": "Canada",
+      "status": "suggested"
+    },
+    {
+      "property_id": "order_item.order_item_id",
+      "object_id": "order_item",
+      "property_name": "order_item_id",
+      "display_name": "Order Item ID",
+      "data_type": "string",
+      "source_dataset_id": "DS-05",
+      "source_column": "order_item_id",
+      "key_type": "PK",
+      "references": null,
+      "required": true,
+      "unique": true,
+      "description": "Unique order line identifier",
+      "example": "SOI-0000025",
+      "status": "suggested"
+    },
+    {
+      "property_id": "order_item.order_id",
+      "object_id": "order_item",
+      "property_name": "order_id",
+      "display_name": "Order ID",
+      "data_type": "string",
+      "source_dataset_id": "DS-05",
+      "source_column": "order_id",
+      "key_type": "FK",
+      "references": "sales_order.order_id",
+      "required": true,
+      "unique": false,
+      "description": "Order this line belongs to",
+      "example": "SO-000005",
+      "status": "suggested"
+    },
+    {
+      "property_id": "order_item.line_number",
+      "object_id": "order_item",
+      "property_name": "line_number",
+      "display_name": "Line Number",
+      "data_type": "integer",
+      "source_dataset_id": "DS-05",
+      "source_column": "line_number",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Position of the line within its order (1, 2, 3...)",
+      "example": "4",
+      "status": "suggested"
+    },
+    {
+      "property_id": "order_item.product_id",
+      "object_id": "order_item",
+      "property_name": "product_id",
+      "display_name": "Product ID",
+      "data_type": "string",
+      "source_dataset_id": "DS-05",
+      "source_column": "product_id",
+      "key_type": "FK",
+      "references": "product.product_id",
+      "required": true,
+      "unique": false,
+      "description": "Product ordered on this line",
+      "example": "PRD-00200",
+      "status": "suggested"
+    },
+    {
+      "property_id": "order_item.quantity",
+      "object_id": "order_item",
+      "property_name": "quantity",
+      "display_name": "Quantity",
+      "data_type": "integer",
+      "source_dataset_id": "DS-05",
+      "source_column": "quantity",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Cases ordered",
+      "example": "3",
+      "status": "suggested"
+    },
+    {
+      "property_id": "order_item.list_price",
+      "object_id": "order_item",
+      "property_name": "list_price",
+      "display_name": "List Price",
+      "data_type": "decimal",
+      "source_dataset_id": "DS-05",
+      "source_column": "list_price",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Catalog price per case when ordered (copied from the product)",
+      "example": "11.98",
+      "status": "suggested"
+    },
+    {
+      "property_id": "order_item.discount_pct",
+      "object_id": "order_item",
+      "property_name": "discount_pct",
+      "display_name": "Discount %",
+      "data_type": "integer",
+      "source_dataset_id": "DS-05",
+      "source_column": "discount_pct",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Promotion discount, percent",
+      "example": "5",
+      "status": "suggested"
+    },
+    {
+      "property_id": "order_item.discount_amount",
+      "object_id": "order_item",
+      "property_name": "discount_amount",
+      "display_name": "Discount Amount",
+      "data_type": "decimal",
+      "source_dataset_id": "DS-05",
+      "source_column": "discount_amount",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Money saved on this line, USD",
+      "example": "1.80",
+      "status": "suggested"
+    },
+    {
+      "property_id": "order_item.unit_price",
+      "object_id": "order_item",
+      "property_name": "unit_price",
+      "display_name": "Unit Price",
+      "data_type": "decimal",
+      "source_dataset_id": "DS-05",
+      "source_column": "unit_price",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Net price per case after discount, USD",
+      "example": "11.38",
+      "status": "suggested"
+    },
+    {
+      "property_id": "order_item.line_total",
+      "object_id": "order_item",
+      "property_name": "line_total",
+      "display_name": "Line Total",
+      "data_type": "decimal",
+      "source_dataset_id": "DS-05",
+      "source_column": "line_total",
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "quantity x unit_price, USD",
+      "example": "34.14",
+      "status": "suggested"
+    },
+    {
+      "property_id": "warehouse.warehouse_id",
+      "object_id": "warehouse",
+      "property_name": "warehouse_id",
+      "display_name": "Warehouse ID",
+      "data_type": "string",
+      "source_dataset_id": null,
+      "source_column": null,
+      "key_type": "PK",
+      "references": null,
+      "required": true,
+      "unique": true,
+      "description": "Unique warehouse identifier (values seen: WH-01 to WH-04)",
+      "example": "WH-01",
+      "status": "planned"
+    },
+    {
+      "property_id": "sales_rep.sales_rep_id",
+      "object_id": "sales_rep",
+      "property_name": "sales_rep_id",
+      "display_name": "Sales Rep ID",
+      "data_type": "string",
+      "source_dataset_id": null,
+      "source_column": null,
+      "key_type": "PK",
+      "references": null,
+      "required": true,
+      "unique": true,
+      "description": "Unique sales rep identifier (values seen: REP-001 to REP-012)",
+      "example": "REP-010",
+      "status": "planned"
+    },
+    {
+      "property_id": "sales_rep.sales_rep_name",
+      "object_id": "sales_rep",
+      "property_name": "sales_rep_name",
+      "display_name": "Sales Rep Name",
+      "data_type": "string",
+      "source_dataset_id": null,
+      "source_column": null,
+      "key_type": null,
+      "references": null,
+      "required": true,
+      "unique": false,
+      "description": "Full name; today only found as a copy in sales_orders.sales_rep_name",
+      "example": "Ryan Munoz",
+      "status": "planned"
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "REL-001",
+      "from_object_id": "customer",
+      "to_object_id": "sales_order",
+      "relationship_name": "places",
+      "reverse_name": "placed by",
+      "cardinality": "1:N",
+      "relationship_kind": "foreign_key",
+      "from_key": "customer.customer_id",
+      "to_key": "sales_order.customer_id",
+      "via_object_id": null,
+      "status": "suggested",
+      "evidence": {
+        "observed_on": {
+          "datasets": [
+            "DS-01",
+            "DS-04"
+          ]
+        },
+        "key_uniqueness_pct": 100,
+        "match_rate_pct": 100,
+        "name_match": 1,
+        "type_match": 1,
+        "min_children": 15,
+        "avg_children": 50,
+        "max_children": 200,
+        "parents_with_children_pct": 100,
+        "confidence": 1,
+        "evidence": "customers.csv.customer_id is 100.0% unique; 100.0% of sales_orders.csv.customer_id values exist in it; customer_id repeats in sales_orders.csv (avg 50.0 per customer), so one-to-many. 60 of 60 have at least one."
+      }
+    },
+    {
+      "relationship_id": "REL-002",
+      "from_object_id": "sales_order",
+      "to_object_id": "order_item",
+      "relationship_name": "contains",
+      "reverse_name": "belongs to",
+      "cardinality": "1:N",
+      "relationship_kind": "foreign_key",
+      "from_key": "sales_order.order_id",
+      "to_key": "order_item.order_id",
+      "via_object_id": null,
+      "status": "suggested",
+      "evidence": {
+        "observed_on": {
+          "datasets": [
+            "DS-04",
+            "DS-05"
+          ]
+        },
+        "key_uniqueness_pct": 100,
+        "match_rate_pct": 100,
+        "name_match": 1,
+        "type_match": 1,
+        "min_children": 3,
+        "avg_children": 9.2,
+        "max_children": 20,
+        "parents_with_children_pct": 100,
+        "confidence": 1,
+        "evidence": "sales_orders.csv.order_id is 100.0% unique; 100.0% of sales_order_items.csv.order_id values exist in it; order_id repeats in sales_order_items.csv (avg 9.2 per sales order), so one-to-many. 3000 of 3000 have at least one."
+      }
+    },
+    {
+      "relationship_id": "REL-003",
+      "from_object_id": "product",
+      "to_object_id": "order_item",
+      "relationship_name": "appears in",
+      "reverse_name": "is for",
+      "cardinality": "1:N",
+      "relationship_kind": "foreign_key",
+      "from_key": "product.product_id",
+      "to_key": "order_item.product_id",
+      "via_object_id": null,
+      "status": "suggested",
+      "evidence": {
+        "observed_on": {
+          "datasets": [
+            "DS-03",
+            "DS-05"
+          ]
+        },
+        "key_uniqueness_pct": 100,
+        "match_rate_pct": 100,
+        "name_match": 1,
+        "type_match": 1,
+        "min_children": 73,
+        "avg_children": 98.8,
+        "max_children": 123,
+        "parents_with_children_pct": 93.3,
+        "confidence": 1,
+        "evidence": "products.csv.product_id is 100.0% unique; 100.0% of sales_order_items.csv.product_id values exist in it; product_id repeats in sales_order_items.csv (avg 98.8 per product), so one-to-many. 280 of 300 have at least one."
+      }
+    },
+    {
+      "relationship_id": "REL-004",
+      "from_object_id": "supplier",
+      "to_object_id": "product",
+      "relationship_name": "supplies",
+      "reverse_name": "supplied by",
+      "cardinality": "1:N",
+      "relationship_kind": "foreign_key",
+      "from_key": "supplier.supplier_id",
+      "to_key": "product.supplier_id",
+      "via_object_id": null,
+      "status": "suggested",
+      "evidence": {
+        "observed_on": {
+          "datasets": [
+            "DS-02",
+            "DS-03"
+          ]
+        },
+        "key_uniqueness_pct": 100,
+        "match_rate_pct": 100,
+        "name_match": 1,
+        "type_match": 1,
+        "min_children": 2,
+        "avg_children": 6.8,
+        "max_children": 16,
+        "parents_with_children_pct": 97.8,
+        "confidence": 1,
+        "evidence": "suppliers.csv.supplier_id is 100.0% unique; 100.0% of products.csv.supplier_id values exist in it; supplier_id repeats in products.csv (avg 6.8 per supplier), so one-to-many. 44 of 45 have at least one."
+      }
+    },
+    {
+      "relationship_id": "REL-005",
+      "from_object_id": "sales_order",
+      "to_object_id": "product",
+      "relationship_name": "includes",
+      "reverse_name": "ordered in",
+      "cardinality": "N:M",
+      "relationship_kind": "many_to_many",
+      "from_key": "sales_order.order_id",
+      "to_key": "product.product_id",
+      "via_object_id": "order_item",
+      "status": "suggested",
+      "evidence": {
+        "observed_on": {
+          "datasets": [
+            "DS-04",
+            "DS-03"
+          ]
+        },
+        "key_uniqueness_pct": null,
+        "match_rate_pct": null,
+        "name_match": null,
+        "type_match": null,
+        "min_children": null,
+        "avg_children": null,
+        "max_children": null,
+        "parents_with_children_pct": null,
+        "confidence": 1,
+        "evidence": "order_item has foreign keys to both sales_order and product, and each order_id + product_id pair appears once. An order has 9.2 products on average (max 20); a product is in 98.8 orders on average (max 123)."
+      }
+    },
+    {
+      "relationship_id": "REL-006",
+      "from_object_id": "warehouse",
+      "to_object_id": "product",
+      "relationship_name": "stores",
+      "reverse_name": "stored in",
+      "cardinality": "1:N",
+      "relationship_kind": "reference_no_source",
+      "from_key": "warehouse.warehouse_id",
+      "to_key": "product.warehouse_id",
+      "via_object_id": null,
+      "status": "planned",
+      "evidence": {
+        "observed_on": {
+          "datasets": [
+            "DS-03"
+          ]
+        },
+        "key_uniqueness_pct": null,
+        "match_rate_pct": null,
+        "name_match": 1,
+        "type_match": 1,
+        "min_children": 29,
+        "avg_children": 75,
+        "max_children": 103,
+        "parents_with_children_pct": null,
+        "confidence": 0.3,
+        "evidence": "products.warehouse_id ends in _id and repeats (4 distinct values in 300 rows), so it points to an object we have no dataset for. Confidence rises once warehouses.csv is uploaded."
+      }
+    },
+    {
+      "relationship_id": "REL-007",
+      "from_object_id": "sales_rep",
+      "to_object_id": "customer",
+      "relationship_name": "manages",
+      "reverse_name": "managed by",
+      "cardinality": "1:N",
+      "relationship_kind": "reference_no_source",
+      "from_key": "sales_rep.sales_rep_id",
+      "to_key": "customer.sales_rep_id",
+      "via_object_id": null,
+      "status": "planned",
+      "evidence": {
+        "observed_on": {
+          "datasets": [
+            "DS-01"
+          ]
+        },
+        "key_uniqueness_pct": null,
+        "match_rate_pct": null,
+        "name_match": 1,
+        "type_match": 1,
+        "min_children": 3,
+        "avg_children": 5,
+        "max_children": 8,
+        "parents_with_children_pct": null,
+        "confidence": 0.3,
+        "evidence": "customers.sales_rep_id has 12 distinct values in 60 rows. No sales reps dataset yet."
+      }
+    },
+    {
+      "relationship_id": "REL-008",
+      "from_object_id": "sales_rep",
+      "to_object_id": "sales_order",
+      "relationship_name": "handles",
+      "reverse_name": "handled by",
+      "cardinality": "1:N",
+      "relationship_kind": "reference_no_source",
+      "from_key": "sales_rep.sales_rep_id",
+      "to_key": "sales_order.sales_rep_id",
+      "via_object_id": null,
+      "status": "planned",
+      "evidence": {
+        "observed_on": {
+          "datasets": [
+            "DS-04"
+          ]
+        },
+        "key_uniqueness_pct": null,
+        "match_rate_pct": null,
+        "name_match": 1,
+        "type_match": 1,
+        "min_children": 88,
+        "avg_children": 250,
+        "max_children": 457,
+        "parents_with_children_pct": null,
+        "confidence": 0.3,
+        "evidence": "sales_orders.sales_rep_id has 12 distinct values, each always paired with the same sales_rep_name. It always equals the customer's sales_rep_id."
+      }
+    }
+  ],
+  "validation_rules": [
+    {
+      "rule_id": "VR-O01",
+      "rule_name": "One primary key per object",
+      "rule_type": "ontology",
+      "scope": "model",
+      "object_id": "all",
+      "properties": [],
+      "expression": "count(properties where object_id = X and key_type = PK) == 1",
+      "severity": "error",
+      "description": "Every object type has exactly one primary key property.",
+      "result_v1": "Pass: 7 of 7 objects",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-O02",
+      "rule_name": "Unique object names",
+      "rule_type": "ontology",
+      "scope": "model",
+      "object_id": "all",
+      "properties": [],
+      "expression": "object_id and display_name are unique across Object Types",
+      "severity": "error",
+      "description": "No two object types share an ID or a display name, so new datasets cannot create duplicates such as Client next to Customer.",
+      "result_v1": "Pass",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-O03",
+      "rule_name": "Relationship ends exist",
+      "rule_type": "ontology",
+      "scope": "model",
+      "object_id": "all",
+      "properties": [],
+      "expression": "from_object_id, to_object_id and via_object_id exist in Object Types",
+      "severity": "error",
+      "description": "Every relationship points to object types that exist.",
+      "result_v1": "Pass: 8 of 8 relationships",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-O04",
+      "rule_name": "Relationship keys exist",
+      "rule_type": "ontology",
+      "scope": "model",
+      "object_id": "all",
+      "properties": [],
+      "expression": "from_key and to_key exist in Properties and belong to from_object_id / to_object_id",
+      "severity": "error",
+      "description": "Relationship keys are real properties of the objects they connect.",
+      "result_v1": "Pass: 8 of 8 relationships",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-O05",
+      "rule_name": "Foreign keys reference primary keys",
+      "rule_type": "ontology",
+      "scope": "model",
+      "object_id": "all",
+      "properties": [],
+      "expression": "for key_type = FK: references is the PK of an existing object and has the same data_type",
+      "severity": "error",
+      "description": "Every foreign key points to a primary key of the same data type.",
+      "result_v1": "Pass: 7 of 7 foreign keys",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-O06",
+      "rule_name": "Cardinality agrees with data",
+      "rule_type": "ontology",
+      "scope": "model",
+      "object_id": "all",
+      "properties": [],
+      "expression": "1:N needs from_key unique and to_key repeating; 1:1 needs both unique; N:M needs a via object with FKs to both ends",
+      "severity": "error",
+      "description": "The cardinality recorded matches what the data shows.",
+      "result_v1": "Pass: 5 of 5 relationships with data",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-O07",
+      "rule_name": "Source mapping complete",
+      "rule_type": "ontology",
+      "scope": "model",
+      "object_id": "all",
+      "properties": [],
+      "expression": "status != planned => source_dataset_id and source_column filled and the column exists in the file",
+      "severity": "error",
+      "description": "Every property of an object with data maps to a real column.",
+      "result_v1": "Pass: 87 of 87 properties",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-O08",
+      "rule_name": "Every column is mapped",
+      "rule_type": "ontology",
+      "scope": "model",
+      "object_id": "all",
+      "properties": [],
+      "expression": "each column of each dataset appears once in Properties",
+      "severity": "warning",
+      "description": "No column of an uploaded dataset is left out of the ontology.",
+      "result_v1": "Pass: 87 of 87 columns",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-O09",
+      "rule_name": "Human decisions are protected",
+      "rule_type": "ontology",
+      "scope": "model",
+      "object_id": "all",
+      "properties": [],
+      "expression": "items with status approved or rejected change only through a person's edit, never an automated proposal",
+      "severity": "error",
+      "description": "The AI agent may propose, but cannot overwrite what a person approved or rejected.",
+      "result_v1": "Pass (no approved items yet)",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D01",
+      "rule_name": "Primary keys unique and filled",
+      "rule_type": "data",
+      "scope": "single_dataset",
+      "object_id": "all",
+      "properties": [
+        "all PK properties"
+      ],
+      "expression": "PK not null and unique",
+      "severity": "error",
+      "description": "Each record can be identified.",
+      "result_v1": "Pass: 5 of 5 datasets",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D02",
+      "rule_name": "Foreign keys resolve",
+      "rule_type": "data",
+      "scope": "cross_dataset",
+      "object_id": "all",
+      "properties": [
+        "all FK properties with a source"
+      ],
+      "expression": "FK value exists in referenced PK",
+      "severity": "error",
+      "description": "No order, line or product points to a record that does not exist.",
+      "result_v1": "Pass: 58,628 of 58,628 values",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D03",
+      "rule_name": "Order has lines",
+      "rule_type": "data",
+      "scope": "cross_dataset",
+      "object_id": "sales_order",
+      "properties": [
+        "sales_order.order_id",
+        "order_item.order_id"
+      ],
+      "expression": "count(order_item where order_id = X) >= 1",
+      "severity": "error",
+      "description": "Every sales order has at least one order item.",
+      "result_v1": "Pass: 3,000 of 3,000 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D04",
+      "rule_name": "Line total",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "order_item",
+      "properties": [
+        "quantity",
+        "unit_price",
+        "line_total"
+      ],
+      "expression": "line_total == quantity * unit_price (+/- 0.01)",
+      "severity": "error",
+      "description": "Line total equals cases times net price.",
+      "result_v1": "Pass: 27,664 of 27,664 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D05",
+      "rule_name": "Net price after discount",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "order_item",
+      "properties": [
+        "list_price",
+        "discount_pct",
+        "unit_price"
+      ],
+      "expression": "unit_price == round(list_price * (1 - discount_pct / 100), 2)",
+      "severity": "error",
+      "description": "Net price equals list price less the discount.",
+      "result_v1": "Pass: 27,664 of 27,664 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D06",
+      "rule_name": "Discount amount",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "order_item",
+      "properties": [
+        "quantity",
+        "list_price",
+        "unit_price",
+        "discount_amount"
+      ],
+      "expression": "discount_amount == quantity * (list_price - unit_price) (+/- 0.01)",
+      "severity": "error",
+      "description": "Discount amount equals cases times the per-case saving.",
+      "result_v1": "Pass: 27,664 of 27,664 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D07",
+      "rule_name": "Subtotal equals lines",
+      "rule_type": "data",
+      "scope": "cross_dataset",
+      "object_id": "sales_order",
+      "properties": [
+        "sales_order.subtotal",
+        "order_item.line_total"
+      ],
+      "expression": "subtotal == sum(order_item.line_total where order_id = X) (+/- 0.01)",
+      "severity": "error",
+      "description": "Order subtotal equals the sum of its line totals.",
+      "result_v1": "Pass: 3,000 of 3,000 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D08",
+      "rule_name": "Order total",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "sales_order",
+      "properties": [
+        "subtotal",
+        "rebate_amount",
+        "tax_amount",
+        "shipping_cost",
+        "order_total"
+      ],
+      "expression": "order_total == subtotal - rebate_amount + tax_amount + shipping_cost (+/- 0.01)",
+      "severity": "error",
+      "description": "Amount due adds up.",
+      "result_v1": "Pass: 3,000 of 3,000 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D09",
+      "rule_name": "Volume rebate by segment",
+      "rule_type": "data",
+      "scope": "cross_dataset",
+      "object_id": "sales_order",
+      "properties": [
+        "sales_order.rebate_amount",
+        "customer.customer_segment"
+      ],
+      "expression": "rebate_amount == round(subtotal * rate(segment), 2); rate: National 3%, Regional 1.5%, Independent 0%",
+      "severity": "error",
+      "description": "Chains get their agreed volume rebate.",
+      "result_v1": "Pass: 3,000 of 3,000 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D10",
+      "rule_name": "Tax on non-food lines",
+      "rule_type": "data",
+      "scope": "cross_dataset",
+      "object_id": "sales_order",
+      "properties": [
+        "sales_order.tax_amount",
+        "order_item.line_total",
+        "product.category",
+        "customer.country"
+      ],
+      "expression": "tax_amount == sum(line_total of Household and Personal Care lines) * (1 - rebate rate) * tax rate(country)",
+      "severity": "error",
+      "description": "Only non-food lines are taxed, at the country rate (US 7%, CA 13%, UK 20%, AU 10%).",
+      "result_v1": "Pass: 3,000 of 3,000 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D11",
+      "rule_name": "Free delivery threshold",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "sales_order",
+      "properties": [
+        "subtotal",
+        "shipping_cost"
+      ],
+      "expression": "subtotal >= 1500 <=> shipping_cost == 0",
+      "severity": "warning",
+      "description": "Delivery is free from a 1,500 subtotal and charged below it.",
+      "result_v1": "Pass: 3,000 of 3,000 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D12",
+      "rule_name": "Required date after order date",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "sales_order",
+      "properties": [
+        "order_date",
+        "required_date"
+      ],
+      "expression": "required_date >= order_date",
+      "severity": "error",
+      "description": "Customers cannot ask for delivery before ordering.",
+      "result_v1": "Pass: 3,000 of 3,000 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D13",
+      "rule_name": "Ship date after order date",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "sales_order",
+      "properties": [
+        "order_date",
+        "ship_date"
+      ],
+      "expression": "ship_date is empty or ship_date >= order_date",
+      "severity": "error",
+      "description": "An order cannot ship before it is placed.",
+      "result_v1": "Pass: 3,000 of 3,000 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D14",
+      "rule_name": "Ship date matches status",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "sales_order",
+      "properties": [
+        "status",
+        "ship_date"
+      ],
+      "expression": "ship_date is empty <=> status in (Pending, Processing, Cancelled)",
+      "severity": "error",
+      "description": "Only shipped or delivered orders have a ship date.",
+      "result_v1": "Pass: 3,000 of 3,000 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D15",
+      "rule_name": "Allowed order status",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "sales_order",
+      "properties": [
+        "status"
+      ],
+      "expression": "status in (Pending, Processing, Shipped, Delivered, Cancelled)",
+      "severity": "error",
+      "description": "Status uses the agreed list.",
+      "result_v1": "Pass: 3,000 of 3,000 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D16",
+      "rule_name": "Allowed payment status",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "sales_order",
+      "properties": [
+        "payment_status"
+      ],
+      "expression": "payment_status in (Unpaid, Paid, Overdue, Voided)",
+      "severity": "error",
+      "description": "Payment status uses the agreed list.",
+      "result_v1": "Pass: 3,000 of 3,000 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D17",
+      "rule_name": "Order after customer created",
+      "rule_type": "data",
+      "scope": "cross_dataset",
+      "object_id": "sales_order",
+      "properties": [
+        "sales_order.order_date",
+        "customer.created_at"
+      ],
+      "expression": "order_date >= customer.created_at",
+      "severity": "error",
+      "description": "A customer cannot order before its account exists.",
+      "result_v1": "Pass: 3,000 of 3,000 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D18",
+      "rule_name": "Positive quantity",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "order_item",
+      "properties": [
+        "quantity"
+      ],
+      "expression": "quantity > 0",
+      "severity": "error",
+      "description": "Every line orders at least one case.",
+      "result_v1": "Pass: 27,664 of 27,664 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D19",
+      "rule_name": "Discount in range",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "order_item",
+      "properties": [
+        "discount_pct"
+      ],
+      "expression": "0 <= discount_pct <= 100",
+      "severity": "error",
+      "description": "Discount is a valid percentage.",
+      "result_v1": "Pass: 27,664 of 27,664 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D20",
+      "rule_name": "Price above cost",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "product",
+      "properties": [
+        "standard_cost",
+        "list_price"
+      ],
+      "expression": "standard_cost < list_price",
+      "severity": "warning",
+      "description": "We do not sell below cost.",
+      "result_v1": "Pass: 300 of 300 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D21",
+      "rule_name": "Stock not negative",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "product",
+      "properties": [
+        "stock_quantity"
+      ],
+      "expression": "stock_quantity >= 0",
+      "severity": "error",
+      "description": "Stock cannot be negative.",
+      "result_v1": "Pass: 300 of 300 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D22",
+      "rule_name": "UPC format",
+      "rule_type": "data",
+      "scope": "single_dataset",
+      "object_id": "product",
+      "properties": [
+        "upc"
+      ],
+      "expression": "upc is 12 digits and unique",
+      "severity": "error",
+      "description": "Barcodes are valid and not shared.",
+      "result_v1": "Pass: 300 of 300 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D23",
+      "rule_name": "Warehouse matches storage",
+      "rule_type": "data",
+      "scope": "cross_dataset",
+      "object_id": "product",
+      "properties": [
+        "storage_type",
+        "warehouse_id"
+      ],
+      "expression": "Ambient -> WH-01 or WH-02; Chilled -> WH-03; Frozen -> WH-04",
+      "severity": "error",
+      "description": "Chilled and frozen products are stocked in the right warehouse.",
+      "result_v1": "Pass: 300 of 300 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D24",
+      "rule_name": "Credit limit not negative",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "customer",
+      "properties": [
+        "credit_limit"
+      ],
+      "expression": "credit_limit >= 0",
+      "severity": "error",
+      "description": "Credit limits are valid amounts.",
+      "result_v1": "Pass: 60 of 60 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D25",
+      "rule_name": "Email format",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "customer",
+      "properties": [
+        "email"
+      ],
+      "expression": "email matches name@domain.tld",
+      "severity": "warning",
+      "description": "Contact emails look valid.",
+      "result_v1": "Pass: 60 of 60 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D26",
+      "rule_name": "Supplier rating range",
+      "rule_type": "data",
+      "scope": "single_row",
+      "object_id": "supplier",
+      "properties": [
+        "supplier_rating"
+      ],
+      "expression": "1 <= supplier_rating <= 5",
+      "severity": "error",
+      "description": "Ratings stay on the 1 to 5 scale.",
+      "result_v1": "Pass: 45 of 45 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D27",
+      "rule_name": "List price copied from product",
+      "rule_type": "data",
+      "scope": "cross_dataset",
+      "object_id": "order_item",
+      "properties": [
+        "order_item.list_price",
+        "product.list_price"
+      ],
+      "expression": "order_item.list_price == product.list_price at order time",
+      "severity": "info",
+      "description": "Snapshot of the catalog price. Holds today because prices never changed; may differ once they do.",
+      "result_v1": "Pass: 27,664 of 27,664 rows",
+      "status": "suggested"
+    },
+    {
+      "rule_id": "VR-D28",
+      "rule_name": "Order copies customer details",
+      "rule_type": "data",
+      "scope": "cross_dataset",
+      "object_id": "sales_order",
+      "properties": [
+        "shipping_*",
+        "payment_terms",
+        "sales_rep_id vs customer"
+      ],
+      "expression": "shipping address, payment_terms and sales_rep_id equal the customer's at order time",
+      "severity": "info",
+      "description": "Snapshot of customer details on the order. May differ after a customer moves or changes terms.",
+      "result_v1": "Pass: 3,000 of 3,000 rows",
+      "status": "suggested"
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "ACT-01",
+      "action_name": "Create Sales Order",
+      "object_id": "sales_order",
+      "description": "Create an order with its lines for a customer.",
+      "parameters": [
+        "customer_id",
+        "required_date",
+        "lines (product_id, quantity, discount_pct)"
+      ],
+      "modifies": "new sales_order (status Pending) and order_items",
+      "preconditions": "customer is_active; products is_active; FN-15 available_credit >= new order_total",
+      "related_rules": [
+        "VR-D04",
+        "VR-D05",
+        "VR-D07",
+        "VR-D08",
+        "VR-D12"
+      ],
+      "performed_by": "Sales rep",
+      "agent_permission": "execute after approval",
+      "status": "suggested"
+    },
+    {
+      "action_id": "ACT-02",
+      "action_name": "Confirm Order",
+      "object_id": "sales_order",
+      "description": "Accept a pending order for picking.",
+      "parameters": [
+        "order_id"
+      ],
+      "modifies": "status: Pending -> Processing",
+      "preconditions": "status = Pending",
+      "related_rules": [
+        "VR-D15"
+      ],
+      "performed_by": "Sales operations",
+      "agent_permission": "execute after approval",
+      "status": "suggested"
+    },
+    {
+      "action_id": "ACT-03",
+      "action_name": "Ship Order",
+      "object_id": "sales_order",
+      "description": "Record that an order left the warehouse.",
+      "parameters": [
+        "order_id",
+        "ship_date"
+      ],
+      "modifies": "status -> Shipped; ship_date",
+      "preconditions": "status = Processing; ship_date >= order_date",
+      "related_rules": [
+        "VR-D13",
+        "VR-D14"
+      ],
+      "performed_by": "Warehouse",
+      "agent_permission": "suggest only",
+      "status": "suggested"
+    },
+    {
+      "action_id": "ACT-04",
+      "action_name": "Mark Delivered",
+      "object_id": "sales_order",
+      "description": "Record delivery to the customer.",
+      "parameters": [
+        "order_id"
+      ],
+      "modifies": "status: Shipped -> Delivered",
+      "preconditions": "status = Shipped",
+      "related_rules": [
+        "VR-D15"
+      ],
+      "performed_by": "Warehouse",
+      "agent_permission": "suggest only",
+      "status": "suggested"
+    },
+    {
+      "action_id": "ACT-05",
+      "action_name": "Cancel Order",
+      "object_id": "sales_order",
+      "description": "Cancel an order before it ships.",
+      "parameters": [
+        "order_id",
+        "reason"
+      ],
+      "modifies": "status -> Cancelled; payment_status -> Voided",
+      "preconditions": "status in (Pending, Processing)",
+      "related_rules": [
+        "VR-D14",
+        "VR-D16"
+      ],
+      "performed_by": "Sales rep",
+      "agent_permission": "execute after approval",
+      "status": "suggested"
+    },
+    {
+      "action_id": "ACT-06",
+      "action_name": "Record Payment",
+      "object_id": "sales_order",
+      "description": "Mark an invoice as paid.",
+      "parameters": [
+        "order_id",
+        "payment_date"
+      ],
+      "modifies": "payment_status -> Paid",
+      "preconditions": "status = Delivered; payment_status in (Unpaid, Overdue)",
+      "related_rules": [
+        "VR-D16"
+      ],
+      "performed_by": "Finance",
+      "agent_permission": "suggest only",
+      "status": "suggested"
+    },
+    {
+      "action_id": "ACT-07",
+      "action_name": "Apply Line Discount",
+      "object_id": "order_item",
+      "description": "Apply a promotion to an order line.",
+      "parameters": [
+        "order_item_id",
+        "discount_pct"
+      ],
+      "modifies": "discount_pct, unit_price, discount_amount, line_total, and the order's totals",
+      "preconditions": "order status = Pending",
+      "related_rules": [
+        "VR-D05",
+        "VR-D06",
+        "VR-D07",
+        "VR-D19"
+      ],
+      "performed_by": "Sales rep",
+      "agent_permission": "execute after approval",
+      "status": "suggested"
+    },
+    {
+      "action_id": "ACT-08",
+      "action_name": "Update Credit Limit",
+      "object_id": "customer",
+      "description": "Change how much unpaid balance a customer may have.",
+      "parameters": [
+        "customer_id",
+        "new_credit_limit",
+        "reason"
+      ],
+      "modifies": "credit_limit",
+      "preconditions": "new_credit_limit >= 0",
+      "related_rules": [
+        "VR-D24"
+      ],
+      "performed_by": "Finance",
+      "agent_permission": "suggest only",
+      "status": "suggested"
+    },
+    {
+      "action_id": "ACT-09",
+      "action_name": "Deactivate Customer",
+      "object_id": "customer",
+      "description": "Stop a customer from placing new orders.",
+      "parameters": [
+        "customer_id",
+        "reason"
+      ],
+      "modifies": "is_active -> false",
+      "preconditions": "no orders in Pending or Processing",
+      "related_rules": [],
+      "performed_by": "Sales manager",
+      "agent_permission": "suggest only",
+      "status": "suggested"
+    },
+    {
+      "action_id": "ACT-10",
+      "action_name": "Update List Price",
+      "object_id": "product",
+      "description": "Change the catalog price per case.",
+      "parameters": [
+        "product_id",
+        "new_list_price",
+        "effective_date"
+      ],
+      "modifies": "list_price",
+      "preconditions": "new_list_price > standard_cost",
+      "related_rules": [
+        "VR-D20"
+      ],
+      "performed_by": "Pricing",
+      "agent_permission": "suggest only",
+      "status": "suggested"
+    },
+    {
+      "action_id": "ACT-11",
+      "action_name": "Adjust Stock",
+      "object_id": "product",
+      "description": "Correct stock after a count, damage or receipt.",
+      "parameters": [
+        "product_id",
+        "change_in_cases",
+        "reason"
+      ],
+      "modifies": "stock_quantity",
+      "preconditions": "stock_quantity + change_in_cases >= 0",
+      "related_rules": [
+        "VR-D21"
+      ],
+      "performed_by": "Warehouse",
+      "agent_permission": "execute after approval",
+      "status": "suggested"
+    },
+    {
+      "action_id": "ACT-12",
+      "action_name": "Discontinue Product",
+      "object_id": "product",
+      "description": "Stop selling a product.",
+      "parameters": [
+        "product_id",
+        "reason"
+      ],
+      "modifies": "is_active -> false",
+      "preconditions": null,
+      "related_rules": [],
+      "performed_by": "Category manager",
+      "agent_permission": "suggest only",
+      "status": "suggested"
+    },
+    {
+      "action_id": "ACT-13",
+      "action_name": "Update Supplier Rating",
+      "object_id": "supplier",
+      "description": "Record a new supplier performance rating.",
+      "parameters": [
+        "supplier_id",
+        "new_rating",
+        "reason"
+      ],
+      "modifies": "supplier_rating",
+      "preconditions": "1 <= new_rating <= 5",
+      "related_rules": [
+        "VR-D26"
+      ],
+      "performed_by": "Purchasing",
+      "agent_permission": "suggest only",
+      "status": "suggested"
+    },
+    {
+      "action_id": "ACT-14",
+      "action_name": "Assign Sales Rep",
+      "object_id": "customer",
+      "description": "Give a customer a new account manager.",
+      "parameters": [
+        "customer_id",
+        "sales_rep_id"
+      ],
+      "modifies": "sales_rep_id",
+      "preconditions": "sales_rep exists (needs a sales reps dataset)",
+      "related_rules": [
+        "VR-D02"
+      ],
+      "performed_by": "Sales manager",
+      "agent_permission": "suggest only",
+      "status": "planned"
+    },
+    {
+      "action_id": "ACT-15",
+      "action_name": "Reorder Product",
+      "object_id": "product",
+      "description": "Create a purchase order when stock is low.",
+      "parameters": [
+        "product_id",
+        "quantity_cases"
+      ],
+      "modifies": "new purchase order (object not in the ontology yet)",
+      "preconditions": "FN-12 needs_reorder = true",
+      "related_rules": [],
+      "performed_by": "Purchasing",
+      "agent_permission": "suggest only",
+      "status": "planned"
+    }
+  ],
+  "functions": [
+    {
+      "function_id": "FN-01",
+      "function_name": "line_total",
+      "object_id": "order_item",
+      "scope": "single_row",
+      "inputs": [
+        "quantity",
+        "unit_price"
+      ],
+      "formula": "quantity * unit_price",
+      "output_type": "decimal",
+      "stored_as": "order_item.line_total",
+      "result_v1": "Matches stored value on 100% of 27,664 lines",
+      "used_by": [
+        "VR-D04",
+        "ACT-07"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-02",
+      "function_name": "net_unit_price",
+      "object_id": "order_item",
+      "scope": "single_row",
+      "inputs": [
+        "list_price",
+        "discount_pct"
+      ],
+      "formula": "round(list_price * (1 - discount_pct / 100), 2)",
+      "output_type": "decimal",
+      "stored_as": "order_item.unit_price",
+      "result_v1": "Matches stored value on 100% of lines",
+      "used_by": [
+        "VR-D05",
+        "ACT-07"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-03",
+      "function_name": "line_discount_amount",
+      "object_id": "order_item",
+      "scope": "single_row",
+      "inputs": [
+        "quantity",
+        "list_price",
+        "unit_price"
+      ],
+      "formula": "quantity * (list_price - unit_price)",
+      "output_type": "decimal",
+      "stored_as": "order_item.discount_amount",
+      "result_v1": "Matches stored value on 100% of lines",
+      "used_by": [
+        "VR-D06"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-04",
+      "function_name": "order_subtotal",
+      "object_id": "sales_order",
+      "scope": "cross_dataset",
+      "inputs": [
+        "order_item.line_total"
+      ],
+      "formula": "sum(order_item.line_total where order_id = X)",
+      "output_type": "decimal",
+      "stored_as": "sales_order.subtotal",
+      "result_v1": "Matches stored value on 100% of 3,000 orders",
+      "used_by": [
+        "VR-D07"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-05",
+      "function_name": "volume_rebate",
+      "object_id": "sales_order",
+      "scope": "cross_dataset",
+      "inputs": [
+        "subtotal",
+        "customer.customer_segment"
+      ],
+      "formula": "round(subtotal * rate(segment), 2); National 3%, Regional 1.5%, Independent 0%",
+      "output_type": "decimal",
+      "stored_as": "sales_order.rebate_amount",
+      "result_v1": "Matches stored value on 100% of orders",
+      "used_by": [
+        "VR-D09"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-06",
+      "function_name": "order_tax",
+      "object_id": "sales_order",
+      "scope": "cross_dataset",
+      "inputs": [
+        "order_item.line_total",
+        "product.category",
+        "customer.country",
+        "customer.customer_segment"
+      ],
+      "formula": "sum(non-food line_total) * (1 - rebate rate) * tax rate(country)",
+      "output_type": "decimal",
+      "stored_as": "sales_order.tax_amount",
+      "result_v1": "Matches stored value on 100% of orders",
+      "used_by": [
+        "VR-D10"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-07",
+      "function_name": "shipping_charge",
+      "object_id": "sales_order",
+      "scope": "single_row",
+      "inputs": [
+        "subtotal"
+      ],
+      "formula": "0 if subtotal >= 1500, else the delivery fee (45, 65 or 85)",
+      "output_type": "decimal",
+      "stored_as": "sales_order.shipping_cost",
+      "result_v1": "Threshold holds on 100% of orders",
+      "used_by": [
+        "VR-D11"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-08",
+      "function_name": "order_total",
+      "object_id": "sales_order",
+      "scope": "single_row",
+      "inputs": [
+        "subtotal",
+        "rebate_amount",
+        "tax_amount",
+        "shipping_cost"
+      ],
+      "formula": "subtotal - rebate_amount + tax_amount + shipping_cost",
+      "output_type": "decimal",
+      "stored_as": "sales_order.order_total",
+      "result_v1": "Matches stored value on 100% of orders",
+      "used_by": [
+        "VR-D08",
+        "ACT-01"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-09",
+      "function_name": "is_late",
+      "object_id": "sales_order",
+      "scope": "single_row",
+      "inputs": [
+        "ship_date",
+        "required_date"
+      ],
+      "formula": "ship_date > required_date",
+      "output_type": "boolean",
+      "stored_as": "computed",
+      "result_v1": "159 of 2,856 shipped orders late (5.6%)",
+      "used_by": [
+        "on-time reporting"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-10",
+      "function_name": "days_to_ship",
+      "object_id": "sales_order",
+      "scope": "single_row",
+      "inputs": [
+        "order_date",
+        "ship_date"
+      ],
+      "formula": "ship_date - order_date (days)",
+      "output_type": "integer",
+      "stored_as": "computed",
+      "result_v1": "Average 2.6 days",
+      "used_by": [
+        "on-time reporting"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-11",
+      "function_name": "product_margin_pct",
+      "object_id": "product",
+      "scope": "single_row",
+      "inputs": [
+        "list_price",
+        "standard_cost"
+      ],
+      "formula": "(list_price - standard_cost) / list_price",
+      "output_type": "decimal",
+      "stored_as": "computed",
+      "result_v1": "Average 15.2% (range 10% to 20%)",
+      "used_by": [
+        "ACT-10"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-12",
+      "function_name": "needs_reorder",
+      "object_id": "product",
+      "scope": "single_row",
+      "inputs": [
+        "stock_quantity",
+        "reorder_level"
+      ],
+      "formula": "stock_quantity <= reorder_level",
+      "output_type": "boolean",
+      "stored_as": "computed",
+      "result_v1": "20 of 300 products",
+      "used_by": [
+        "ACT-15"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-13",
+      "function_name": "inventory_value",
+      "object_id": "product",
+      "scope": "single_row",
+      "inputs": [
+        "stock_quantity",
+        "standard_cost"
+      ],
+      "formula": "stock_quantity * standard_cost",
+      "output_type": "decimal",
+      "stored_as": "computed",
+      "result_v1": "Total $8,341,783",
+      "used_by": [
+        "reporting"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-14",
+      "function_name": "line_gross_profit",
+      "object_id": "order_item",
+      "scope": "cross_dataset",
+      "inputs": [
+        "quantity",
+        "unit_price",
+        "product.standard_cost"
+      ],
+      "formula": "quantity * (unit_price - product.standard_cost)",
+      "output_type": "decimal",
+      "stored_as": "computed",
+      "result_v1": "Total $2,766,336 (13.9% of line revenue)",
+      "used_by": [
+        "reporting"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-15",
+      "function_name": "customer_open_balance",
+      "object_id": "customer",
+      "scope": "cross_dataset",
+      "inputs": [
+        "sales_order.order_total",
+        "sales_order.payment_status"
+      ],
+      "formula": "sum(order_total where customer_id = X and payment_status in (Unpaid, Overdue))",
+      "output_type": "decimal",
+      "stored_as": "computed",
+      "result_v1": "47 of 60 customers have an open balance",
+      "used_by": [
+        "FN-16"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-16",
+      "function_name": "available_credit",
+      "object_id": "customer",
+      "scope": "cross_dataset",
+      "inputs": [
+        "credit_limit",
+        "FN-15"
+      ],
+      "formula": "credit_limit - customer_open_balance",
+      "output_type": "decimal",
+      "stored_as": "computed",
+      "result_v1": "2 customers are over their credit limit",
+      "used_by": [
+        "ACT-01"
+      ],
+      "status": "suggested"
+    },
+    {
+      "function_id": "FN-17",
+      "function_name": "customer_revenue",
+      "object_id": "customer",
+      "scope": "cross_dataset",
+      "inputs": [
+        "sales_order.order_total",
+        "sales_order.status"
+      ],
+      "formula": "sum(order_total where customer_id = X and status = Delivered)",
+      "output_type": "decimal",
+      "stored_as": "computed",
+      "result_v1": "Total $19,066,598 across all customers",
+      "used_by": [
+        "reporting"
+      ],
+      "status": "suggested"
+    }
+  ],
+  "versions": [
+    {
+      "version": 1,
+      "date": "2026-11-27",
+      "status": "draft",
+      "summary": "Manual baseline from 5 datasets",
+      "changes": "Added 7 object types (5 with data, 2 planned), 90 properties, 8 relationships, 37 validation rules, 15 actions, 17 functions."
+    }
+  ]
+}

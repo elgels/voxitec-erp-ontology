@@ -1,0 +1,10 @@
+{
+  "_note": "Canvas positions for React Flow (x to the right, y downward). Objects not listed are placed automatically below.",
+  "sales_rep":   {"x": 170,  "y": 0},
+  "warehouse":   {"x": 1020, "y": 0},
+  "customer":    {"x": 0,    "y": 200},
+  "sales_order": {"x": 340,  "y": 200},
+  "product":     {"x": 1020, "y": 200},
+  "supplier":    {"x": 1360, "y": 200},
+  "order_item":  {"x": 680,  "y": 380}
+}

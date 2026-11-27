@@ -1,0 +1,767 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "customer",
+      "type": "objectType",
+      "position": {
+        "x": 0,
+        "y": 200
+      },
+      "data": {
+        "label": "Customer",
+        "status": "suggested",
+        "source": "customers.csv",
+        "primary_key": "customer_id",
+        "property_count": 18,
+        "properties": [
+          {
+            "name": "customer_id",
+            "type": "string",
+            "key": "PK"
+          },
+          {
+            "name": "company_name",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "customer_segment",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "contact_first_name",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "contact_last_name",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "contact_title",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "phone",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "address",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "city",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "state_province",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "postal_code",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "credit_limit",
+            "type": "integer",
+            "key": null
+          },
+          {
+            "name": "payment_terms",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "sales_rep_id",
+            "type": "string",
+            "key": "FK"
+          },
+          {
+            "name": "created_at",
+            "type": "date",
+            "key": null
+          },
+          {
+            "name": "is_active",
+            "type": "boolean",
+            "key": null
+          }
+        ],
+        "description": "A supermarket chain or independent grocer that buys from us."
+      }
+    },
+    {
+      "id": "supplier",
+      "type": "objectType",
+      "position": {
+        "x": 1360,
+        "y": 200
+      },
+      "data": {
+        "label": "Supplier",
+        "status": "suggested",
+        "source": "suppliers.csv",
+        "primary_key": "supplier_id",
+        "property_count": 16,
+        "properties": [
+          {
+            "name": "supplier_id",
+            "type": "string",
+            "key": "PK"
+          },
+          {
+            "name": "supplier_name",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "supplier_contact_name",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "supplier_email",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "supplier_phone",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "supplier_address",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "supplier_city",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "supplier_state_province",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "supplier_postal_code",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "supplier_country",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "primary_category",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "supplier_payment_terms",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "supplier_lead_time_days",
+            "type": "integer",
+            "key": null
+          },
+          {
+            "name": "supplier_rating",
+            "type": "decimal",
+            "key": null
+          },
+          {
+            "name": "supplier_is_active",
+            "type": "boolean",
+            "key": null
+          },
+          {
+            "name": "supplier_created_at",
+            "type": "date",
+            "key": null
+          }
+        ],
+        "description": "A food or household-goods company we buy products from."
+      }
+    },
+    {
+      "id": "product",
+      "type": "objectType",
+      "position": {
+        "x": 1020,
+        "y": 200
+      },
+      "data": {
+        "label": "Product",
+        "status": "suggested",
+        "source": "products.csv",
+        "primary_key": "product_id",
+        "property_count": 21,
+        "properties": [
+          {
+            "name": "product_id",
+            "type": "string",
+            "key": "PK"
+          },
+          {
+            "name": "sku",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "upc",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "product_name",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "brand",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "pack_size",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "units_per_case",
+            "type": "integer",
+            "key": null
+          },
+          {
+            "name": "standard_cost",
+            "type": "decimal",
+            "key": null
+          },
+          {
+            "name": "list_price",
+            "type": "decimal",
+            "key": null
+          },
+          {
+            "name": "currency",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "supplier_id",
+            "type": "string",
+            "key": "FK"
+          },
+          {
+            "name": "storage_type",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "warehouse_id",
+            "type": "string",
+            "key": "FK"
+          },
+          {
+            "name": "shelf_life_days",
+            "type": "integer",
+            "key": null
+          },
+          {
+            "name": "case_weight_kg",
+            "type": "decimal",
+            "key": null
+          },
+          {
+            "name": "stock_quantity",
+            "type": "integer",
+            "key": null
+          },
+          {
+            "name": "reorder_level",
+            "type": "integer",
+            "key": null
+          },
+          {
+            "name": "is_active",
+            "type": "boolean",
+            "key": null
+          },
+          {
+            "name": "created_at",
+            "type": "date",
+            "key": null
+          }
+        ],
+        "description": "A grocery item we stock and sell by the case."
+      }
+    },
+    {
+      "id": "sales_order",
+      "type": "objectType",
+      "position": {
+        "x": 340,
+        "y": 200
+      },
+      "data": {
+        "label": "Sales Order",
+        "status": "suggested",
+        "source": "sales_orders.csv",
+        "primary_key": "order_id",
+        "property_count": 22,
+        "properties": [
+          {
+            "name": "order_id",
+            "type": "string",
+            "key": "PK"
+          },
+          {
+            "name": "customer_id",
+            "type": "string",
+            "key": "FK"
+          },
+          {
+            "name": "order_date",
+            "type": "date",
+            "key": null
+          },
+          {
+            "name": "required_date",
+            "type": "date",
+            "key": null
+          },
+          {
+            "name": "ship_date",
+            "type": "date",
+            "key": null
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "sales_rep_id",
+            "type": "string",
+            "key": "FK"
+          },
+          {
+            "name": "sales_rep_name",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "payment_method",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "payment_terms",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "payment_status",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "currency",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "subtotal",
+            "type": "decimal",
+            "key": null
+          },
+          {
+            "name": "rebate_amount",
+            "type": "decimal",
+            "key": null
+          },
+          {
+            "name": "tax_amount",
+            "type": "decimal",
+            "key": null
+          },
+          {
+            "name": "shipping_cost",
+            "type": "decimal",
+            "key": null
+          },
+          {
+            "name": "order_total",
+            "type": "decimal",
+            "key": null
+          },
+          {
+            "name": "shipping_address",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "shipping_city",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "shipping_state_province",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "shipping_postal_code",
+            "type": "string",
+            "key": null
+          },
+          {
+            "name": "shipping_country",
+            "type": "string",
+            "key": null
+          }
+        ],
+        "description": "An order placed by a customer: dates, status, payment and totals."
+      }
+    },
+    {
+      "id": "order_item",
+      "type": "objectType",
+      "position": {
+        "x": 680,
+        "y": 380
+      },
+      "data": {
+        "label": "Order Item",
+        "status": "suggested",
+        "source": "sales_order_items.csv",
+        "primary_key": "order_item_id",
+        "property_count": 10,
+        "properties": [
+          {
+            "name": "order_item_id",
+            "type": "string",
+            "key": "PK"
+          },
+          {
+            "name": "order_id",
+            "type": "string",
+            "key": "FK"
+          },
+          {
+            "name": "line_number",
+            "type": "integer",
+            "key": null
+          },
+          {
+            "name": "product_id",
+            "type": "string",
+            "key": "FK"
+          },
+          {
+            "name": "quantity",
+            "type": "integer",
+            "key": null
+          },
+          {
+            "name": "list_price",
+            "type": "decimal",
+            "key": null
+          },
+          {
+            "name": "discount_pct",
+            "type": "integer",
+            "key": null
+          },
+          {
+            "name": "discount_amount",
+            "type": "decimal",
+            "key": null
+          },
+          {
+            "name": "unit_price",
+            "type": "decimal",
+            "key": null
+          },
+          {
+            "name": "line_total",
+            "type": "decimal",
+            "key": null
+          }
+        ],
+        "description": "One product line on a sales order: quantity, prices and discount. Links Sales Order and Product (many-to-many)."
+      }
+    },
+    {
+      "id": "warehouse",
+      "type": "objectType",
+      "position": {
+        "x": 1020,
+        "y": 0
+      },
+      "data": {
+        "label": "Warehouse",
+        "status": "planned",
+        "source": null,
+        "primary_key": "warehouse_id",
+        "property_count": 1,
+        "properties": [
+          {
+            "name": "warehouse_id",
+            "type": "string",
+            "key": "PK"
+          }
+        ],
+        "description": "One of our distribution centres where products are stocked."
+      }
+    },
+    {
+      "id": "sales_rep",
+      "type": "objectType",
+      "position": {
+        "x": 170,
+        "y": 0
+      },
+      "data": {
+        "label": "Sales Rep",
+        "status": "planned",
+        "source": null,
+        "primary_key": "sales_rep_id",
+        "property_count": 2,
+        "properties": [
+          {
+            "name": "sales_rep_id",
+            "type": "string",
+            "key": "PK"
+          },
+          {
+            "name": "sales_rep_name",
+            "type": "string",
+            "key": null
+          }
+        ],
+        "description": "An employee who manages customer accounts."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "REL-001",
+      "source": "customer",
+      "target": "sales_order",
+      "sourceHandle": "s-right",
+      "targetHandle": "t-left",
+      "label": "places · 1:N",
+      "animated": false,
+      "hidden": false,
+      "style": {},
+      "data": {
+        "cardinality": "1:N",
+        "kind": "foreign_key",
+        "reverse_label": "placed by",
+        "from_key": "customer.customer_id",
+        "to_key": "sales_order.customer_id",
+        "confidence": 1,
+        "band": "suggested",
+        "status": "suggested",
+        "evidence": "customers.csv.customer_id is 100.0% unique; 100.0% of sales_orders.csv.customer_id values exist in it; customer_id repeats in sales_orders.csv (avg 50.0 per customer), so one-to-many. 60 of 60 have at least one."
+      }
+    },
+    {
+      "id": "REL-002",
+      "source": "sales_order",
+      "target": "order_item",
+      "sourceHandle": "s-bottom",
+      "targetHandle": "t-top",
+      "label": "contains · 1:N",
+      "animated": false,
+      "hidden": false,
+      "style": {},
+      "data": {
+        "cardinality": "1:N",
+        "kind": "foreign_key",
+        "reverse_label": "belongs to",
+        "from_key": "sales_order.order_id",
+        "to_key": "order_item.order_id",
+        "confidence": 1,
+        "band": "suggested",
+        "status": "suggested",
+        "evidence": "sales_orders.csv.order_id is 100.0% unique; 100.0% of sales_order_items.csv.order_id values exist in it; order_id repeats in sales_order_items.csv (avg 9.2 per sales order), so one-to-many. 3000 of 3000 have at least one."
+      }
+    },
+    {
+      "id": "REL-003",
+      "source": "product",
+      "target": "order_item",
+      "sourceHandle": "s-bottom",
+      "targetHandle": "t-top",
+      "label": "appears in · 1:N",
+      "animated": false,
+      "hidden": false,
+      "style": {},
+      "data": {
+        "cardinality": "1:N",
+        "kind": "foreign_key",
+        "reverse_label": "is for",
+        "from_key": "product.product_id",
+        "to_key": "order_item.product_id",
+        "confidence": 1,
+        "band": "suggested",
+        "status": "suggested",
+        "evidence": "products.csv.product_id is 100.0% unique; 100.0% of sales_order_items.csv.product_id values exist in it; product_id repeats in sales_order_items.csv (avg 98.8 per product), so one-to-many. 280 of 300 have at least one."
+      }
+    },
+    {
+      "id": "REL-004",
+      "source": "supplier",
+      "target": "product",
+      "sourceHandle": "s-left",
+      "targetHandle": "t-right",
+      "label": "supplies · 1:N",
+      "animated": false,
+      "hidden": false,
+      "style": {},
+      "data": {
+        "cardinality": "1:N",
+        "kind": "foreign_key",
+        "reverse_label": "supplied by",
+        "from_key": "supplier.supplier_id",
+        "to_key": "product.supplier_id",
+        "confidence": 1,
+        "band": "suggested",
+        "status": "suggested",
+        "evidence": "suppliers.csv.supplier_id is 100.0% unique; 100.0% of products.csv.supplier_id values exist in it; supplier_id repeats in products.csv (avg 6.8 per supplier), so one-to-many. 44 of 45 have at least one."
+      }
+    },
+    {
+      "id": "REL-005",
+      "source": "sales_order",
+      "target": "product",
+      "sourceHandle": "s-right",
+      "targetHandle": "t-left",
+      "label": "includes · N:M (via Order Item)",
+      "animated": false,
+      "hidden": false,
+      "style": {
+        "strokeDasharray": "6 4"
+      },
+      "data": {
+        "cardinality": "N:M",
+        "kind": "many_to_many",
+        "reverse_label": "ordered in",
+        "from_key": "sales_order.order_id",
+        "to_key": "product.product_id",
+        "confidence": 1,
+        "band": "suggested",
+        "status": "suggested",
+        "evidence": "order_item has foreign keys to both sales_order and product, and each order_id + product_id pair appears once. An order has 9.2 products on average (max 20); a product is in 98.8 orders on average (max 123)."
+      }
+    },
+    {
+      "id": "REL-006",
+      "source": "warehouse",
+      "target": "product",
+      "sourceHandle": "s-bottom",
+      "targetHandle": "t-top",
+      "label": "stores · 1:N",
+      "animated": false,
+      "hidden": false,
+      "style": {
+        "strokeDasharray": "6 4"
+      },
+      "data": {
+        "cardinality": "1:N",
+        "kind": "reference_no_source",
+        "reverse_label": "stored in",
+        "from_key": "warehouse.warehouse_id",
+        "to_key": "product.warehouse_id",
+        "confidence": 0.3,
+        "band": "planned",
+        "status": "planned",
+        "evidence": "products.warehouse_id ends in _id and repeats (4 distinct values in 300 rows), so it points to an object we have no dataset for. Confidence rises once warehouses.csv is uploaded."
+      }
+    },
+    {
+      "id": "REL-007",
+      "source": "sales_rep",
+      "target": "customer",
+      "sourceHandle": "s-bottom",
+      "targetHandle": "t-top",
+      "label": "manages · 1:N",
+      "animated": false,
+      "hidden": false,
+      "style": {
+        "strokeDasharray": "6 4"
+      },
+      "data": {
+        "cardinality": "1:N",
+        "kind": "reference_no_source",
+        "reverse_label": "managed by",
+        "from_key": "sales_rep.sales_rep_id",
+        "to_key": "customer.sales_rep_id",
+        "confidence": 0.3,
+        "band": "planned",
+        "status": "planned",
+        "evidence": "customers.sales_rep_id has 12 distinct values in 60 rows. No sales reps dataset yet."
+      }
+    },
+    {
+      "id": "REL-008",
+      "source": "sales_rep",
+      "target": "sales_order",
+      "sourceHandle": "s-bottom",
+      "targetHandle": "t-top",
+      "label": "handles · 1:N",
+      "animated": false,
+      "hidden": false,
+      "style": {
+        "strokeDasharray": "6 4"
+      },
+      "data": {
+        "cardinality": "1:N",
+        "kind": "reference_no_source",
+        "reverse_label": "handled by",
+        "from_key": "sales_rep.sales_rep_id",
+        "to_key": "sales_order.sales_rep_id",
+        "confidence": 0.3,
+        "band": "planned",
+        "status": "planned",
+        "evidence": "sales_orders.sales_rep_id has 12 distinct values, each always paired with the same sales_rep_name. It always equals the customer's sales_rep_id."
+      }
+    }
+  ]
+}
