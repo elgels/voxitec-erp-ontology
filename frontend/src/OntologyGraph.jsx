@@ -35,7 +35,7 @@ export default function OntologyGraph() {
   const [selected, setSelected] = useState(null);
 
   useEffect(() => {
-    fetch('/graph.json')
+    fetch(`${import.meta.env.BASE_URL}graph.json`)
       .then((r) => r.json())
       .then((g) => {
         setNodes(g.nodes);
