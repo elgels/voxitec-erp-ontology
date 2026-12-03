@@ -149,6 +149,55 @@ def street(f):
     """Street address on one line (some UK addresses come with a line break)."""
     return f.street_address().replace("\n", ", ")
 
+# Australian landline area code by state (used when Faker leaves it out)
+AU_AREA = {"NSW": "2", "ACT": "2", "VIC": "3", "TAS": "3", "QLD": "4", "SA": "8", "WA": "8", "NT": "8"}
+
+
+US_STATES = ["AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS",
+             "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY",
+             "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV",
+             "WI", "WY", "DC"]
+
+
+def clean_us_state(state, postcode):
+    """Faker can return PW, FM or MH (Palau, Micronesia, Marshall Islands), which are not US states.
+    Replace them with a real state chosen from the ZIP code, so no random numbers are drawn."""
+    if state in ("PW", "FM", "MH"):
+        return US_STATES[int(postcode) % len(US_STATES)]
+    return state
+
+
+def clean_phone(raw, loc, state):
+    """Faker phone -> one international format (E.164): + country code + digits, no spaces.
+    Extensions (x123) are dropped. No random numbers are drawn, so the rest of the data is unchanged."""
+    text = re.split(r"\s*x", raw.lower())[0].replace("(0)", "")
+    d = re.sub(r"\D", "", text)
+    if loc in ("en_US", "en_CA"):
+        d = d[3:] if d.startswith("001") else d
+        d = d[1:] if len(d) == 11 and d.startswith("1") else d
+        return "+1" + d[-10:]
+    if loc == "en_GB":
+        d = d[2:] if d.startswith("44") else d
+        return "+44" + d.lstrip("0")
+    d = d[2:] if d.startswith("61") and len(d) == 11 else d      # en_AU
+    d = d.lstrip("0")
+    if len(d) == 8:                                               # no area code: add the state's
+        d = AU_AREA[state] + d
+    return "+61" + d
+
+
+def clean_postcode(raw, loc):
+    """One format per country: Canada 'A1A 1A1', UK as given, US 5 digits, Australia 4 digits (always text)."""
+    code = raw.strip().upper()
+    if loc == "en_CA":
+        code = code.replace(" ", "")
+        return code[:3] + " " + code[3:]
+    if loc == "en_US":
+        return code.zfill(5)
+    if loc == "en_AU":
+        return code.zfill(4)
+    return code
+
 
 def rand_date(start, end):
     return start + timedelta(days=random.randint(0, max(0, (end - start).days)))
@@ -220,7 +269,7 @@ def make_customers(fake, n, reps):
             "address": street(f),
             "city": f.city(),
             "state_province": region(f, loc),
-            "postal_code": f.postcode(),
+            "postal_code": clean_postcode(f.postcode(), loc),
             "country": LOCALES[loc][0],
             "credit_limit": random.randrange(clo, chi + 1, 5_000),
             "payment_terms": random.choice(terms),
@@ -228,6 +277,10 @@ def make_customers(fake, n, reps):
             "created_at": rand_date(date(2015, 1, 1), date(2024, 6, 30)).isoformat(),
             "is_active": random.random() < 0.95,
         })
+        r = rows[-1]
+        if loc == "en_US":
+            r["state_province"] = clean_us_state(r["state_province"], r["postal_code"])
+        r["phone"] = clean_phone(r["phone"], loc, r["state_province"])
     return pd.DataFrame(rows)
 
 
@@ -254,7 +307,7 @@ def make_suppliers(fake, n):
             "supplier_address": street(f),
             "supplier_city": f.city(),
             "supplier_state_province": region(f, loc),
-            "supplier_postal_code": f.postcode(),
+            "supplier_postal_code": clean_postcode(f.postcode(), loc),
             "supplier_country": LOCALES[loc][0],
             "primary_category": cats[0],
             "supplier_payment_terms": random.choice(["Net 15", "Net 30", "Net 45", "Net 60"]),
@@ -263,6 +316,10 @@ def make_suppliers(fake, n):
             "supplier_is_active": random.random() < 0.92,
             "supplier_created_at": rand_date(date(2012, 1, 1), date(2023, 12, 31)).isoformat(),
         })
+        r = rows[-1]
+        if loc == "en_US":
+            r["supplier_state_province"] = clean_us_state(r["supplier_state_province"], r["supplier_postal_code"])
+        r["supplier_phone"] = clean_phone(r["supplier_phone"], loc, r["supplier_state_province"])    
     # make sure every category has at least one supplier
     for cat in categories:
         if not any(cat in s["categories"] for s in supplier_info.values()):
