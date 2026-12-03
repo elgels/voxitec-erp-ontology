@@ -27,6 +27,7 @@ Requires:  pip install faker pandas
 
 import argparse
 import random
+import re
 from datetime import date, timedelta
 from pathlib import Path
 
