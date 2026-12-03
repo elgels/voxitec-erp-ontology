@@ -1,46 +1,46 @@
 supplier_id,supplier_name,supplier_contact_name,supplier_email,supplier_phone,supplier_address,supplier_city,supplier_state_province,supplier_postal_code,supplier_country,primary_category,supplier_payment_terms,supplier_lead_time_days,supplier_rating,supplier_is_active,supplier_created_at
-SUP-0001,Meadow Home Co.,Steven Koch,steven.koch@meadow.com,801-687-3395 x004,8016 Nicole Stream Suite 650,Williamsside,NB,Y7M9C8,Canada,Pantry,Net 30,18,2.6,True,2020-07-20
-SUP-0002,Harvest Select Products Inc.,Kathy Ramirez,kathy.ramirez@harvest.com,+1-891-221-6558x523,25787 Catherine Passage,West Sarah,MD,21800,United States,Bakery,Net 45,1,4.7,True,2023-10-18
-SUP-0003,Orchard Kitchen Brands Ltd.,Phillip Jensen,phillip.jensen@orchard.com,(07)-8887-9470,169/09 Baker Square,North Brandy,NT,8962,Australia,Bakery,Net 45,4,4.1,True,2023-12-20
-SUP-0004,Wild Fields Food Group,Lorraine Allen,lorraine.allen@wild.com,001-513-807-5626,028 Ann Shore Suite 865,South Rhonda,MA,72102,United States,Household,Net 45,12,4.4,True,2014-03-17
-SUP-0005,Maple Farms Foods Inc.,Owen Davies,owen.davies@maple.com,+44909 879 0497,4 Wilson Hills,Geraldineborough,Antrim,LU5R 8LN,United Kingdom,Dairy & Eggs,Net 45,1,3.2,True,2015-04-07
-SUP-0006,Blue Fields Products Inc.,David Rhodes,david.rhodes@blue.com,(565)624-0415x7473,19933 Elizabeth Pines Apt. 301,Riverafort,CT,89786,United States,Bakery,Net 60,2,3.7,True,2017-03-17
-SUP-0007,Highland Farms Holdings,Kelli Smith,kelli.smith@highland.com,+1-226-377-3454,026 Sarah Camp,Frenchburgh,WA,38442,United States,Household,Net 30,7,3.6,True,2018-09-16
-SUP-0008,Maple Acres Co.,Nancy Smith,nancy.smith@maple.com,554.788.7287,52742 Jill Turnpike,Ashleyborough,MB,S2X7N2,Canada,Frozen,Net 15,2,3.5,True,2018-08-20
-SUP-0009,Coastal Farms Holdings,Jack Taylor,jack.taylor@coastal.com,(03).0463.7454,53 Elizabeth Path,Erikhaven,SA,2619,Australia,Produce,Net 15,4,4.6,True,2017-02-28
-SUP-0010,Wild Creek Holdings,Danielle Shepard,danielle.shepard@wild.com,1 (793) 327-2795,339 Alicia Pines Suite 191,Port Amyhaven,NB,H8N 2X4,Canada,Meat & Seafood,Net 30,1,4.8,True,2018-12-05
-SUP-0011,Sunny Creek Brands Ltd.,Carole Jones,carole.jones@sunny.com,+44(0)161 4960707,679 Yvonne Mountain,Danielfurt,Staffordshire,L9 0SQ,United Kingdom,Beverages,Net 60,10,3.0,True,2020-03-16
-SUP-0012,Hilltop Naturals Brands Ltd.,Isabella Weaver,isabella.weaver@hilltop.com,7178046226,6182 Wilson Plain Suite 823,Port Andrewport,NH,88777,United States,Bakery,Net 15,4,4.9,True,2017-01-22
-SUP-0013,Pure Farms Brands Ltd.,Jennifer Coleman,jennifer.coleman@pure.com,+61 3 3752 4310,Apt. 331 907 John Bend,Gonzalesside,QLD,2228,Australia,Pantry,Net 15,19,3.4,True,2017-11-17
-SUP-0014,Hilltop Farms Products Inc.,Victoria Young,victoria.young@hilltop.com,1 (599) 534-2836,89268 Williams Key Suite 856,Hernandezfurt,MB,K3K8M1,Canada,Beverages,Net 45,12,4.1,True,2022-05-31
-SUP-0015,Harvest Farms Foods Inc.,Anna Faulkner,anna.faulkner@harvest.com,0482-634-351,183/469 Morgan Cutting,St. Jason,TAS,2930,Australia,Pantry,Net 45,20,2.8,True,2015-01-16
-SUP-0016,Clear Home Holdings,Jason Lee,jason.lee@clear.com,001-717-639-3638x5467,8771 Gill Island Apt. 556,New Michelleberg,AK,34681,United States,Personal Care,Net 15,20,4.0,False,2018-04-10
-SUP-0017,Farmhouse Acres Holdings,Angela Silva,angela.silva@farmhouse.com,001-664-923-5369x3785,2522 White Plains Apt. 801,Port Adamberg,PW,83168,United States,Meat & Seafood,Net 45,3,2.7,True,2014-09-27
-SUP-0018,Orchard Valley Products Inc.,Jesse Mann,jesse.mann@orchard.com,3875 0997,Apt. 088 00 Nichols Front,Port Lindaburgh,NSW,2582,Australia,Dairy & Eggs,Net 15,1,4.5,True,2014-10-28
-SUP-0019,Clear Acres Food Group,Cameron Lucas,cameron.lucas@clear.com,01914960454,"Flat 5, Nicholls Gardens",West Lydia,Durham,WF0B 6RX,United Kingdom,Dairy & Eggs,Net 45,2,4.5,True,2018-03-21
-SUP-0020,Highland Pantry Foods Inc.,Thomas Walsh,thomas.walsh@highland.com,02-7659-1803,9 Nelson Brow,Rachelshire,ACT,2655,Australia,Bakery,Net 45,2,4.0,True,2017-12-13
-SUP-0021,Hilltop Choice Brands Ltd.,Alexis Clark,alexis.clark@hilltop.com,(761)842-9396,185 Connor Fort,West Cassiefurt,WI,43279,United States,Pantry,Net 15,19,3.8,False,2012-12-21
+SUP-0001,Meadow Home Co.,Steven Koch,steven.koch@meadow.com,+18016873395,8016 Nicole Stream Suite 650,Williamsside,NB,Y7M 9C8,Canada,Pantry,Net 30,18,2.6,True,2020-07-20
+SUP-0002,Harvest Select Products Inc.,Kathy Ramirez,kathy.ramirez@harvest.com,+18912216558,25787 Catherine Passage,West Sarah,MD,21800,United States,Bakery,Net 45,1,4.7,True,2023-10-18
+SUP-0003,Orchard Kitchen Brands Ltd.,Phillip Jensen,phillip.jensen@orchard.com,+61788879470,169/09 Baker Square,North Brandy,NT,8962,Australia,Bakery,Net 45,4,4.1,True,2023-12-20
+SUP-0004,Wild Fields Food Group,Lorraine Allen,lorraine.allen@wild.com,+15138075626,028 Ann Shore Suite 865,South Rhonda,MA,72102,United States,Household,Net 45,12,4.4,True,2014-03-17
+SUP-0005,Maple Farms Foods Inc.,Owen Davies,owen.davies@maple.com,+449098790497,4 Wilson Hills,Geraldineborough,Antrim,LU5R 8LN,United Kingdom,Dairy & Eggs,Net 45,1,3.2,True,2015-04-07
+SUP-0006,Blue Fields Products Inc.,David Rhodes,david.rhodes@blue.com,+15656240415,19933 Elizabeth Pines Apt. 301,Riverafort,CT,89786,United States,Bakery,Net 60,2,3.7,True,2017-03-17
+SUP-0007,Highland Farms Holdings,Kelli Smith,kelli.smith@highland.com,+12263773454,026 Sarah Camp,Frenchburgh,WA,38442,United States,Household,Net 30,7,3.6,True,2018-09-16
+SUP-0008,Maple Acres Co.,Nancy Smith,nancy.smith@maple.com,+15547887287,52742 Jill Turnpike,Ashleyborough,MB,S2X 7N2,Canada,Frozen,Net 15,2,3.5,True,2018-08-20
+SUP-0009,Coastal Farms Holdings,Jack Taylor,jack.taylor@coastal.com,+61304637454,53 Elizabeth Path,Erikhaven,SA,2619,Australia,Produce,Net 15,4,4.6,True,2017-02-28
+SUP-0010,Wild Creek Holdings,Danielle Shepard,danielle.shepard@wild.com,+17933272795,339 Alicia Pines Suite 191,Port Amyhaven,NB,H8N 2X4,Canada,Meat & Seafood,Net 30,1,4.8,True,2018-12-05
+SUP-0011,Sunny Creek Brands Ltd.,Carole Jones,carole.jones@sunny.com,+441614960707,679 Yvonne Mountain,Danielfurt,Staffordshire,L9 0SQ,United Kingdom,Beverages,Net 60,10,3.0,True,2020-03-16
+SUP-0012,Hilltop Naturals Brands Ltd.,Isabella Weaver,isabella.weaver@hilltop.com,+17178046226,6182 Wilson Plain Suite 823,Port Andrewport,NH,88777,United States,Bakery,Net 15,4,4.9,True,2017-01-22
+SUP-0013,Pure Farms Brands Ltd.,Jennifer Coleman,jennifer.coleman@pure.com,+61337524310,Apt. 331 907 John Bend,Gonzalesside,QLD,2228,Australia,Pantry,Net 15,19,3.4,True,2017-11-17
+SUP-0014,Hilltop Farms Products Inc.,Victoria Young,victoria.young@hilltop.com,+15995342836,89268 Williams Key Suite 856,Hernandezfurt,MB,K3K 8M1,Canada,Beverages,Net 45,12,4.1,True,2022-05-31
+SUP-0015,Harvest Farms Foods Inc.,Anna Faulkner,anna.faulkner@harvest.com,+61482634351,183/469 Morgan Cutting,St. Jason,TAS,2930,Australia,Pantry,Net 45,20,2.8,True,2015-01-16
+SUP-0016,Clear Home Holdings,Jason Lee,jason.lee@clear.com,+17176393638,8771 Gill Island Apt. 556,New Michelleberg,AK,34681,United States,Personal Care,Net 15,20,4.0,False,2018-04-10
+SUP-0017,Farmhouse Acres Holdings,Angela Silva,angela.silva@farmhouse.com,+16649235369,2522 White Plains Apt. 801,Port Adamberg,RI,83168,United States,Meat & Seafood,Net 45,3,2.7,True,2014-09-27
+SUP-0018,Orchard Valley Products Inc.,Jesse Mann,jesse.mann@orchard.com,+61238750997,Apt. 088 00 Nichols Front,Port Lindaburgh,NSW,2582,Australia,Dairy & Eggs,Net 15,1,4.5,True,2014-10-28
+SUP-0019,Clear Acres Food Group,Cameron Lucas,cameron.lucas@clear.com,+441914960454,"Flat 5, Nicholls Gardens",West Lydia,Durham,WF0B 6RX,United Kingdom,Dairy & Eggs,Net 45,2,4.5,True,2018-03-21
+SUP-0020,Highland Pantry Foods Inc.,Thomas Walsh,thomas.walsh@highland.com,+61276591803,9 Nelson Brow,Rachelshire,ACT,2655,Australia,Bakery,Net 45,2,4.0,True,2017-12-13
+SUP-0021,Hilltop Choice Brands Ltd.,Alexis Clark,alexis.clark@hilltop.com,+17618429396,185 Connor Fort,West Cassiefurt,WI,43279,United States,Pantry,Net 15,19,3.8,False,2012-12-21
 SUP-0022,Orchard Farms Co.,Robert Thomson,robert.thomson@orchard.com,+443069990773,"Studio 66, Gail Prairie",Cunninghamport,South Yorkshire,BS1M 6FR,United Kingdom,Personal Care,Net 60,8,3.7,True,2013-08-25
-SUP-0023,Harvest Creek Products Inc.,Levi Rodriguez,levi.rodriguez@harvest.com,4754 1212,8/8 Garcia Causeway,Angelamouth,VIC,1466,Australia,Bakery,Net 45,4,5.0,True,2022-03-05
-SUP-0024,Oak Home Food Group,Kimberly Hardy,kimberly.hardy@oak.com,+1-639-682-6224,12646 Washington Club Suite 437,South Daniel,ME,01388,United States,Dairy & Eggs,Net 60,4,4.7,True,2022-03-04
-SUP-0025,Silver Valley Food Group,Stacy Cook,stacy.cook@silver.com,+1-965-775-6924x593,5479 Mark Harbors,Diazshire,ID,78125,United States,Dairy & Eggs,Net 60,1,2.7,True,2021-09-07
-SUP-0026,Clear Select Products Inc.,Wendy White,wendy.white@clear.com,001-480-873-7416x72434,79796 Stephens Turnpike Suite 891,Port Johnstad,GA,85304,United States,Beverages,Net 45,8,3.5,True,2021-06-26
-SUP-0027,Meadow Kitchen Food Group,Cheyenne Hart,cheyenne.hart@meadow.com,+61-465-610-143,56 Barton Road,Lake Whitney,WA,2546,Australia,Produce,Net 15,3,4.6,True,2018-04-01
-SUP-0028,Wild Valley Holdings,Samantha Miller,samantha.miller@wild.com,254 573 8757,751 Williams Station Apt. 051,Lake John,MB,N8Y 4S7,Canada,Personal Care,Net 45,5,3.0,True,2018-12-06
-SUP-0029,Harvest Springs Holdings,Crystal Lopez,crystal.lopez@harvest.com,+61.466.093.796,Apt. 334 1 Lauren Reach,Lake Mark,WA,2619,Australia,Produce,Net 60,1,2.9,True,2012-09-08
-SUP-0030,Farmhouse Grove Brands Ltd.,Jose Huffman,jose.huffman@farmhouse.com,359.469.6915x57924,34125 William Manor Apt. 966,South Cynthia,UT,85076,United States,Meat & Seafood,Net 45,1,4.7,True,2013-02-11
-SUP-0031,Hilltop Springs Brands Ltd.,Sarah Thompson,sarah.thompson@hilltop.com,174 225 7905,36887 Cohen Mall Suite 721,Port Kathleenport,AB,K3Y8M8,Canada,Household,Net 30,21,2.8,True,2018-05-09
-SUP-0032,Prairie Ridge Products Inc.,Andrea Wilson,andrea.wilson@prairie.com,248.580.7836,0745 Scott Crest,East Lisa,PE,S4H4G1,Canada,Household,Net 15,5,3.0,False,2015-01-29
-SUP-0033,Golden Choice Holdings,Shirley Dodd,shirley.dodd@golden.com,+44(0)1184960982,"Studio 44K, Watson Passage",East Victoriaton,Tyne and Wear,CO2H 5JR,United Kingdom,Beverages,Net 60,10,2.8,True,2017-02-28
-SUP-0034,Valley Ridge Brands Ltd.,Tracy Ray,tracy.ray@valley.com,766-271-1684x577,751 Robinson Meadow,South Joseph,PW,37672,United States,Beverages,Net 60,17,4.3,True,2014-08-01
-SUP-0035,Simply Pantry Co.,Matthew Lane,matthew.lane@simply.com,001-475-900-1701,63242 Davis Lake Suite 152,South Conniebury,NE,86416,United States,Bakery,Net 60,1,3.5,True,2019-08-13
-SUP-0036,Riverside Select Food Group,Christopher Davis,christopher.davis@riverside.com,271.729.3870,2713 Davis Valley,North Lawrenceport,DC,50665,United States,Dairy & Eggs,Net 45,3,4.3,True,2015-04-24
-SUP-0037,Blue Springs Food Group,Kiara Mullins,kiara.mullins@blue.com,(721)589-0927,9731 Donald Crossing,Bellchester,MD,18828,United States,Frozen,Net 15,2,4.9,True,2022-05-28
-SUP-0038,Harvest Choice Brands Ltd.,Louis White,louis.white@harvest.com,+44(0)114 496 0389,"Studio 04n, Deborah Hill",Port Shanefort,Radnorshire,L7 8AQ,United Kingdom,Household,Net 45,6,3.4,True,2022-05-10
-SUP-0039,Sunny Valley Products Inc.,Sarah Anderson,sarah.anderson@sunny.com,001-365-282-7109,00684 Henderson Locks Apt. 889,West Christopher,CO,67518,United States,Beverages,Net 60,19,4.0,False,2012-12-02
-SUP-0040,Riverside Kitchen Brands Ltd.,Samantha Mccann,samantha.mccann@riverside.com,(285)569-1463,1799 Kyle Streets,North Alexander,DC,92447,United States,Meat & Seafood,Net 15,2,2.6,True,2021-11-08
-SUP-0041,Maple Ridge Brands Ltd.,Alexander Crawford,alexander.crawford@maple.com,(688)342-5241x056,917 Dixon Centers Suite 925,West Kerri,OK,88859,United States,Bakery,Net 15,3,2.7,True,2020-09-01
-SUP-0042,Clear Valley Food Group,Jennifer Perez,jennifer.perez@clear.com,500.703.0756x22086,5419 Wilson Spring,East Jeffreyhaven,AZ,53051,United States,Bakery,Net 45,3,4.9,True,2020-10-15
-SUP-0043,Orchard Naturals Food Group,Casey Marshall,casey.marshall@orchard.com,545-918-7053x4949,738 Edward Lodge Apt. 385,West Aaronfurt,WA,95818,United States,Dairy & Eggs,Net 15,4,3.8,True,2018-12-05
-SUP-0044,Meadow Acres Foods Inc.,Kyle Harris,kyle.harris@meadow.com,867.702.4103,191 Dana Lock Apt. 990,Batesberg,IA,38731,United States,Beverages,Net 45,8,3.8,True,2023-10-23
-SUP-0045,Blue Pantry Food Group,Jose Edwards,jose.edwards@blue.com,(455)974-3132x9121,6185 Shannon Mountain Suite 112,Margaretton,IL,43465,United States,Bakery,Net 60,1,3.5,True,2017-04-29
+SUP-0023,Harvest Creek Products Inc.,Levi Rodriguez,levi.rodriguez@harvest.com,+61347541212,8/8 Garcia Causeway,Angelamouth,VIC,1466,Australia,Bakery,Net 45,4,5.0,True,2022-03-05
+SUP-0024,Oak Home Food Group,Kimberly Hardy,kimberly.hardy@oak.com,+16396826224,12646 Washington Club Suite 437,South Daniel,ME,01388,United States,Dairy & Eggs,Net 60,4,4.7,True,2022-03-04
+SUP-0025,Silver Valley Food Group,Stacy Cook,stacy.cook@silver.com,+19657756924,5479 Mark Harbors,Diazshire,ID,78125,United States,Dairy & Eggs,Net 60,1,2.7,True,2021-09-07
+SUP-0026,Clear Select Products Inc.,Wendy White,wendy.white@clear.com,+14808737416,79796 Stephens Turnpike Suite 891,Port Johnstad,GA,85304,United States,Beverages,Net 45,8,3.5,True,2021-06-26
+SUP-0027,Meadow Kitchen Food Group,Cheyenne Hart,cheyenne.hart@meadow.com,+61465610143,56 Barton Road,Lake Whitney,WA,2546,Australia,Produce,Net 15,3,4.6,True,2018-04-01
+SUP-0028,Wild Valley Holdings,Samantha Miller,samantha.miller@wild.com,+12545738757,751 Williams Station Apt. 051,Lake John,MB,N8Y 4S7,Canada,Personal Care,Net 45,5,3.0,True,2018-12-06
+SUP-0029,Harvest Springs Holdings,Crystal Lopez,crystal.lopez@harvest.com,+61466093796,Apt. 334 1 Lauren Reach,Lake Mark,WA,2619,Australia,Produce,Net 60,1,2.9,True,2012-09-08
+SUP-0030,Farmhouse Grove Brands Ltd.,Jose Huffman,jose.huffman@farmhouse.com,+13594696915,34125 William Manor Apt. 966,South Cynthia,UT,85076,United States,Meat & Seafood,Net 45,1,4.7,True,2013-02-11
+SUP-0031,Hilltop Springs Brands Ltd.,Sarah Thompson,sarah.thompson@hilltop.com,+11742257905,36887 Cohen Mall Suite 721,Port Kathleenport,AB,K3Y 8M8,Canada,Household,Net 30,21,2.8,True,2018-05-09
+SUP-0032,Prairie Ridge Products Inc.,Andrea Wilson,andrea.wilson@prairie.com,+12485807836,0745 Scott Crest,East Lisa,PE,S4H 4G1,Canada,Household,Net 15,5,3.0,False,2015-01-29
+SUP-0033,Golden Choice Holdings,Shirley Dodd,shirley.dodd@golden.com,+441184960982,"Studio 44K, Watson Passage",East Victoriaton,Tyne and Wear,CO2H 5JR,United Kingdom,Beverages,Net 60,10,2.8,True,2017-02-28
+SUP-0034,Valley Ridge Brands Ltd.,Tracy Ray,tracy.ray@valley.com,+17662711684,751 Robinson Meadow,South Joseph,OH,37672,United States,Beverages,Net 60,17,4.3,True,2014-08-01
+SUP-0035,Simply Pantry Co.,Matthew Lane,matthew.lane@simply.com,+14759001701,63242 Davis Lake Suite 152,South Conniebury,NE,86416,United States,Bakery,Net 60,1,3.5,True,2019-08-13
+SUP-0036,Riverside Select Food Group,Christopher Davis,christopher.davis@riverside.com,+12717293870,2713 Davis Valley,North Lawrenceport,DC,50665,United States,Dairy & Eggs,Net 45,3,4.3,True,2015-04-24
+SUP-0037,Blue Springs Food Group,Kiara Mullins,kiara.mullins@blue.com,+17215890927,9731 Donald Crossing,Bellchester,MD,18828,United States,Frozen,Net 15,2,4.9,True,2022-05-28
+SUP-0038,Harvest Choice Brands Ltd.,Louis White,louis.white@harvest.com,+441144960389,"Studio 04n, Deborah Hill",Port Shanefort,Radnorshire,L7 8AQ,United Kingdom,Household,Net 45,6,3.4,True,2022-05-10
+SUP-0039,Sunny Valley Products Inc.,Sarah Anderson,sarah.anderson@sunny.com,+13652827109,00684 Henderson Locks Apt. 889,West Christopher,CO,67518,United States,Beverages,Net 60,19,4.0,False,2012-12-02
+SUP-0040,Riverside Kitchen Brands Ltd.,Samantha Mccann,samantha.mccann@riverside.com,+12855691463,1799 Kyle Streets,North Alexander,DC,92447,United States,Meat & Seafood,Net 15,2,2.6,True,2021-11-08
+SUP-0041,Maple Ridge Brands Ltd.,Alexander Crawford,alexander.crawford@maple.com,+16883425241,917 Dixon Centers Suite 925,West Kerri,OK,88859,United States,Bakery,Net 15,3,2.7,True,2020-09-01
+SUP-0042,Clear Valley Food Group,Jennifer Perez,jennifer.perez@clear.com,+15007030756,5419 Wilson Spring,East Jeffreyhaven,AZ,53051,United States,Bakery,Net 45,3,4.9,True,2020-10-15
+SUP-0043,Orchard Naturals Food Group,Casey Marshall,casey.marshall@orchard.com,+15459187053,738 Edward Lodge Apt. 385,West Aaronfurt,WA,95818,United States,Dairy & Eggs,Net 15,4,3.8,True,2018-12-05
+SUP-0044,Meadow Acres Foods Inc.,Kyle Harris,kyle.harris@meadow.com,+18677024103,191 Dana Lock Apt. 990,Batesberg,IA,38731,United States,Beverages,Net 45,8,3.8,True,2023-10-23
+SUP-0045,Blue Pantry Food Group,Jose Edwards,jose.edwards@blue.com,+14559743132,6185 Shannon Mountain Suite 112,Margaretton,IL,43465,United States,Bakery,Net 60,1,3.5,True,2017-04-29
